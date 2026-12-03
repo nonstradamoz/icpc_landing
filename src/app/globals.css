@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-maroon: #762333;
+  --color-maroon-dark: #5b1a27;
+  --color-brick: #b72b1d;
+  --color-brick-dark: #972216;
+  --color-burnt-orange: #c64b2e;
+  --color-gold: #d6a75c;
+  --color-gold-muted: #e6cba0;
+  --color-cream: #f9f5ed;
+  --color-cream-dark: #efe7d8;
+  --color-white: #ffffff;
+  --color-brown: #493023;
+  --color-brown-muted: #6c5040;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-maroon: var(--color-maroon);
+  --color-maroon-dark: var(--color-maroon-dark);
+  --color-brick: var(--color-brick);
+  --color-brick-dark: var(--color-brick-dark);
+  --color-burnt-orange: var(--color-burnt-orange);
+  --color-gold: var(--color-gold);
+  --color-gold-muted: var(--color-gold-muted);
+  --color-cream: var(--color-cream);
+  --color-cream-dark: var(--color-cream-dark);
+  --color-white: var(--color-white);
+  --color-brown: var(--color-brown);
+  --color-brown-muted: var(--color-brown-muted);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-editorial), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-maroon);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 2px solid var(--color-gold);
+  text-decoration: none;
+  transition: inset-block-start 0.15s ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* High-contrast accessible focus ring */
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-maroon);
+  outline-offset: 3px;
+}
+
+/* Subtle vintage paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(
+      rgba(73, 48, 35, 0.035) 1px,
+      transparent 0
+    ),
+    radial-gradient(rgba(214, 167, 92, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Modern <details> accordion smooth intrinsic-size animation (progressive enhancement) */
+.heritage-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.heritage-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heritage-accordion details::details-content {
+    transition: block-size 0.48s cubic-bezier(0.19, 1, 0.22, 1),
+      content-visibility 0.48s cubic-bezier(0.19, 1, 0.22, 1),
+      display 0.48s cubic-bezier(0.19, 1, 0.22, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  .heritage-accordion summary .accordion-chevron {
+    transition: transform 0.38s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
+
+.heritage-accordion details[open] > summary .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* Subtle floating animation for decorative gold sparkles */
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-sparkle {
+    animation: gentle-pulse 6.5s ease-in-out infinite;
+  }
 }
