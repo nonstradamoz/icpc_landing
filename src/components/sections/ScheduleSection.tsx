@@ -50,7 +50,7 @@ export function ScheduleSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedDay(day)}
-                      className={`px-3.5 py-1.5 text-xs font-heading font-semibold tracking-wide transition-colors duration-200 cursor-pointer border rounded-sm ${
+                      className={`px-3.5 py-1.5 text-xs font-heading font-semibold tracking-wide transition-colors duration-200 cursor-pointer border ${
                         isActive
                           ? "text-white bg-maroon border-maroon"
                           : "text-maroon bg-transparent hover:bg-cream border-gold/55"

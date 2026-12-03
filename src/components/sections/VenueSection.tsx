@@ -78,7 +78,7 @@ export function VenueSection() {
                   href="https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Amritapuri"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs tracking-wide px-6 py-3 rounded-sm transition-colors duration-200"
+                  className="inline-flex items-center gap-2 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs tracking-wide px-6 py-3 transition-colors duration-200"
                 >
                   <span>Open in Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

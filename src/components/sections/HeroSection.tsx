@@ -19,10 +19,10 @@ export function HeroSection() {
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0 },
-          animate: { opacity: 1 },
-          transition: { duration: 0.75, delay, ease: HERO_EASE },
-        };
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        transition: { duration: 0.75, delay, ease: HERO_EASE },
+      };
 
   return (
     <section
@@ -56,7 +56,7 @@ export function HeroSection() {
         {/* Official Institutional & ICPC Foundation Lockup */}
         <motion.div {...fadeIn(0)} className="inline-flex flex-col items-center mb-7 max-w-full">
           <p className="font-editorial italic text-sm sm:text-base text-burnt-orange mb-3">
-            Official Asia West Regional Contest Site
+            {/* Official Asia West Regional Contest Site */}
           </p>
           <div className="flex items-center justify-center gap-4 sm:gap-6 px-3 py-1.5 max-w-full">
             <div className="relative h-8 w-28 sm:h-10 sm:w-36 md:h-11 md:w-40 shrink-0">
@@ -130,7 +130,7 @@ export function HeroSection() {
           <a
             href={SITE_META.registrationUrl}
             id="register"
-            className="inline-flex items-center justify-center gap-3 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs sm:text-sm tracking-wide px-8 py-3.5 rounded-full border border-gold/45 transition-colors duration-200 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-3 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs sm:text-sm tracking-wide px-8 py-3.5 border border-gold/45 transition-colors duration-200 w-full sm:w-auto"
           >
             <UserCheck className="w-4 h-4 text-gold-muted" aria-hidden="true" />
             <span className="h-3.5 w-px bg-gold/60" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function HeroSection() {
 
           <a
             href="#schedule"
-            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/80 text-maroon font-heading font-semibold text-xs sm:text-sm tracking-wide px-7 py-3.5 rounded-sm border border-maroon/40 hover:border-maroon transition-colors duration-200 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/80 text-maroon font-heading font-semibold text-xs sm:text-sm tracking-wide px-7 py-3.5 border border-maroon/40 hover:border-maroon transition-colors duration-200 w-full sm:w-auto"
           >
             <span>View Schedule</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

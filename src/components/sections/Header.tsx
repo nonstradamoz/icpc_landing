@@ -102,7 +102,7 @@ export function Header() {
             <a
               href={SITE_META.registrationUrl}
               onClick={(e) => handleAnchorClick(e, SITE_META.registrationUrl)}
-              className="hidden sm:inline-flex items-center justify-center bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs tracking-wide px-5 py-2.5 rounded-sm border border-gold/40 transition-colors duration-200"
+              className="hidden sm:inline-flex items-center justify-center bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs tracking-wide px-5 py-2.5 border border-gold/40 transition-colors duration-200"
             >
               Register / Login
             </a>
@@ -155,7 +155,7 @@ export function Header() {
                 <a
                   href={SITE_META.registrationUrl}
                   onClick={(e) => handleAnchorClick(e, SITE_META.registrationUrl)}
-                  className="flex items-center justify-center w-full bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-sm transition-colors duration-200"
+                  className="flex items-center justify-center w-full bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
                 >
                   Register / Login
                 </a>
