@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { MapPin } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SCHEDULE_EVENTS } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
@@ -96,13 +97,17 @@ export function ScheduleSection() {
                   </div>
 
                   <div className="sm:col-span-8">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                       <h3 className="font-heading font-bold text-base sm:text-lg text-maroon">
                         {event.title}
                       </h3>
                       {event.location && event.location !== "—" && (
-                        <span className="text-xs font-editorial italic text-burnt-orange">
-                          {event.location}
+                        <span className="inline-flex items-center gap-1.5 bg-cream border border-gold/75 px-2.5 py-0.5 text-xs font-heading font-semibold text-maroon">
+                          <MapPin
+                            className="w-3 h-3 text-brick shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{event.location}</span>
                         </span>
                       )}
                     </div>
