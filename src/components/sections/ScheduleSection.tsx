@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SCHEDULE_EVENTS } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 
-const DAY_FILTERS = ["All", "Day 1", "Day 2", "Day 3"] as const;
+const DAY_FILTERS = ["All", "Dec 31", "Jan 1"] as const;
 type DayFilter = (typeof DAY_FILTERS)[number];
 
 export function ScheduleSection() {
@@ -29,9 +29,9 @@ export function ScheduleSection() {
           <div className="lg:col-span-4 lg:sticky lg:top-28">
             <Reveal>
               <SectionHeading
-                eyebrow="Regional Itinerary (Sample)"
+                eyebrow="Event Itinerary"
                 title="Event Schedule"
-                subtitle="Three-day regional timetable at the Amritapuri campus."
+                subtitle="December 31, 2026 – January 1, 2027 · Amritapuri Campus."
                 align="left"
                 headingId="schedule-heading"
               />
@@ -96,9 +96,16 @@ export function ScheduleSection() {
                   </div>
 
                   <div className="sm:col-span-8">
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-maroon mb-1">
-                      {event.title}
-                    </h3>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                      <h3 className="font-heading font-bold text-base sm:text-lg text-maroon">
+                        {event.title}
+                      </h3>
+                      {event.location && event.location !== "—" && (
+                        <span className="text-xs font-editorial italic text-burnt-orange">
+                          {event.location}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-sm text-brown-muted leading-relaxed">
                       {event.description}
                     </p>
