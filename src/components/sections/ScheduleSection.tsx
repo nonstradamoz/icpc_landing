@@ -1,16 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SCHEDULE_EVENTS } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 
-const DAY_FILTERS = ["All", "Dec 31", "Day 1", "Day 2"] as const;
-type DayFilter = (typeof DAY_FILTERS)[number];
+interface DayTab {
+  id: "Dec 31" | "Day 1" | "Day 2" | "All";
+  label: string;
+  sublabel: string;
+}
+
+const DAY_TABS: DayTab[] = [
+  { id: "Dec 31", label: "Dec 31", sublabel: "31-12-2026 · Eve Program" },
+  { id: "Day 1", label: "Day 1", sublabel: "01-01-2027 · Arrival & Opening" },
+  { id: "Day 2", label: "Day 2", sublabel: "02-01-2027 · Main Contest" },
+  { id: "All", label: "All Days", sublabel: "Full Itinerary" },
+];
 
 export function ScheduleSection() {
-  const [selectedDay, setSelectedDay] = useState<DayFilter>("All");
+  const [selectedDay, setSelectedDay] = useState<DayTab["id"]>("Dec 31");
   const prefersReducedMotion = useReducedMotion();
 
   const filteredEvents =
@@ -18,107 +28,149 @@ export function ScheduleSection() {
       ? SCHEDULE_EVENTS
       : SCHEDULE_EVENTS.filter((event) => event.dayLabel === selectedDay);
 
+  const countFor = (id: DayTab["id"]) =>
+    id === "All"
+      ? SCHEDULE_EVENTS.length
+      : SCHEDULE_EVENTS.filter((e) => e.dayLabel === id).length;
+
   return (
     <section
       id="schedule"
       aria-labelledby="schedule-heading"
       className="py-20 md:py-28 bg-white border-b border-gold/35"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Sticky Editorial Header + Filter */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Event Itinerary"
-                title="Event Schedule"
-                subtitle="December 31, 2026 – January 2, 2027 · Amritapuri Campus."
-                align="left"
-                headingId="schedule-heading"
-              />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Event Itinerary"
+            title="Event Schedule"
+            subtitle="Select a day below to view timings, sessions, and campus venues."
+            align="left"
+            headingId="schedule-heading"
+          />
+        </Reveal>
 
-              <div
-                role="tablist"
-                aria-label="Filter schedule by day"
-                className="flex flex-wrap gap-2 mt-6"
-              >
-                {DAY_FILTERS.map((day) => {
-                  const isActive = selectedDay === day;
-                  return (
-                    <button
-                      key={day}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setSelectedDay(day)}
-                      className={`px-3.5 py-1.5 text-xs font-heading font-semibold tracking-wide transition-colors duration-200 cursor-pointer border ${
+        {/* User-friendly Day Selector Bar */}
+        <Reveal delay={0.05}>
+          <div
+            role="tablist"
+            aria-label="Schedule days"
+            className="grid grid-cols-2 lg:grid-cols-4 border border-gold/60 divide-y sm:divide-y-0 sm:divide-x divide-gold/45 mb-8 bg-cream/40"
+          >
+            {DAY_TABS.map((tab) => {
+              const isActive = selectedDay === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedDay(tab.id)}
+                  className={`text-left px-4 py-3.5 transition-colors duration-200 cursor-pointer flex flex-col justify-between ${
+                    isActive
+                      ? "bg-maroon text-white"
+                      : "bg-transparent text-maroon hover:bg-cream"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 w-full">
+                    <span className="font-heading font-bold text-sm tracking-wide">
+                      {tab.label}
+                    </span>
+                    <span
+                      className={`text-xs font-heading font-semibold tabular-nums px-1.5 py-0.5 ${
                         isActive
-                          ? "text-white bg-maroon border-maroon"
-                          : "text-maroon bg-transparent hover:bg-cream border-gold/55"
+                          ? "bg-white/15 text-gold-muted"
+                          : "bg-cream-dark text-brown-muted"
                       }`}
                     >
-                      {day === "All" ? "All Days" : day}
-                    </button>
-                  );
-                })}
-              </div>
-            </Reveal>
+                      {countFor(tab.id)}
+                    </span>
+                  </div>
+                  <span
+                    className={`mt-1 text-xs ${
+                      isActive ? "text-cream/90" : "text-brown-muted"
+                    }`}
+                  >
+                    {tab.sublabel}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+        </Reveal>
 
-          {/* Right Chronological Timetable */}
-          <div className="lg:col-span-8 border-t border-gold/55">
-            <AnimatePresence mode="popLayout">
+        {/* Clean Scannable Agenda List */}
+        <div className="border-t-2 border-maroon">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedDay}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.19, 1, 0.22, 1] }}
+              className="divide-y divide-gold/40 border-b border-gold/55"
+            >
               {filteredEvents.map((event) => (
-                <motion.article
+                <article
                   key={event.id}
-                  layout={!prefersReducedMotion}
-                  initial={prefersReducedMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
-                  className="py-6 border-b border-gold/40 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
+                  className={`py-4 sm:py-5 px-3 sm:px-5 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-start transition-colors duration-150 ${
+                    event.isFeatured
+                      ? "bg-cream/65 border-l-4 border-l-brick"
+                      : "bg-white hover:bg-cream/30"
+                  }`}
                 >
-                  <div className="sm:col-span-4">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={`text-xs font-heading font-bold tracking-wide ${
-                          event.isFeatured ? "text-brick" : "text-maroon"
-                        }`}
-                      >
-                        {event.dayLabel}
+                  {/* Column 1: Time & Date */}
+                  <div className="md:col-span-3 flex flex-wrap md:flex-col items-center md:items-start justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-heading font-bold text-maroon tabular-nums">
+                      <Clock
+                        className="w-3.5 h-3.5 text-gold shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{event.timePlaceholder}</span>
+                    </span>
+
+                    {selectedDay === "All" && (
+                      <span className="text-xs font-medium text-brown-muted">
+                        {event.dayLabel} · {event.datePlaceholder}
                       </span>
-                      <span className="text-xs text-brown-muted">
-                        · {event.datePlaceholder}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs sm:text-sm font-medium text-brown tabular-nums">
-                      {event.timePlaceholder}
-                    </p>
+                    )}
                   </div>
 
-                  <div className="sm:col-span-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <h3 className="font-heading font-bold text-base sm:text-lg text-maroon">
+                  {/* Column 2: Title & Description */}
+                  <div className="md:col-span-6">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-heading font-bold text-base text-maroon">
                         {event.title}
                       </h3>
-                      {event.location && event.location !== "—" && (
-                        <span className="inline-flex items-center gap-1.5 bg-cream border border-gold/75 px-2.5 py-0.5 text-xs font-heading font-semibold text-maroon">
-                          <MapPin
-                            className="w-3 h-3 text-brick shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{event.location}</span>
+                      {event.isFeatured && (
+                        <span className="text-xs font-editorial italic text-brick font-semibold">
+                          Key Event
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-brown-muted leading-relaxed">
+                    <p className="mt-0.5 text-sm text-brown-muted leading-relaxed">
                       {event.description}
                     </p>
                   </div>
-                </motion.article>
+
+                  {/* Column 3: Highlighted Location */}
+                  <div className="md:col-span-3 flex md:justify-end items-start pt-0.5">
+                    {event.location && event.location !== "—" ? (
+                      <span className="inline-flex items-center gap-1.5 bg-cream border border-gold/75 px-3 py-1 text-xs font-heading font-semibold text-maroon">
+                        <MapPin
+                          className="w-3.5 h-3.5 text-brick shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{event.location}</span>
+                      </span>
+                    ) : (
+                      <span className="text-xs text-brown-muted">—</span>
+                    )}
+                  </div>
+                </article>
               ))}
-            </AnimatePresence>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
