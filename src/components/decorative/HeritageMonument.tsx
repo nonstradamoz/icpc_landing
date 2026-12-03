@@ -18,21 +18,12 @@ export function HeritageMonument({
       className={`pointer-events-none select-none w-full h-auto ${className}`}
       preserveAspectRatio="xMidYMax meet"
     >
-      {/* Traditional Burnt-Orange Surya (Sun) with Subtle Woodcut Texture */}
+      {/* Warm Terracotta Surya (Sun) behind the Great Stupa */}
       {showSun && (
         <g>
-          <circle cx="855" cy="148" r="78" fill="#C64B2E" />
-          <circle
-            cx="855"
-            cy="148"
-            r="86"
-            stroke="#D6A75C"
-            strokeWidth="1"
-            strokeOpacity="0.45"
-            strokeDasharray="4 6"
-          />
+          <circle cx="845" cy="140" r="76" fill="#C64B2E" />
           <path
-            d="M784 118 H926 M778 138 H932 M780 158 H930 M790 178 H920"
+            d="M776 112 H914 M770 132 H920 M772 152 H918 M782 172 H908"
             stroke="#F9F5ED"
             strokeOpacity="0.16"
             strokeWidth="1.5"
@@ -41,44 +32,31 @@ export function HeritageMonument({
         </g>
       )}
 
-      {/* Distant Birds */}
+      {/* Birds in flight */}
       <path
-        d="M465 132 C474 123, 483 126, 488 133 C494 125, 504 122, 513 129 C503 129, 494 134, 488 140 C482 134, 473 130, 465 132 Z"
+        d="M478 118 C487 109, 496 112, 501 119 C507 111, 517 108, 526 115 C516 115, 507 120, 501 126 C495 120, 486 116, 478 118 Z"
         fill="#493023"
-      />
-      <path
-        d="M420 154 C426 148, 432 150, 436 155 C440 149, 447 147, 453 152 C446 152, 440 155, 436 160 C432 155, 426 153, 420 154 Z"
-        fill="#493023"
-        fillOpacity="0.75"
       />
 
-      {/* Left Sacred Banyan / Peepal Tree */}
+      {/* Left Sacred Bodhi / Peepal Tree shading the Vihara Courtyard */}
       <g>
         <path
-          d="M158 412 C164 360, 165 310, 156 250 C150 220, 142 196, 130 174"
+          d="M126 412 C132 362, 134 316, 125 256 C120 226, 112 200, 102 178"
           stroke="#493023"
-          strokeWidth="8.5"
-          strokeLinecap="round"
-        />
-        {/* Aerial prop roots */}
-        <path
-          d="M124 236 C122 290, 120 350, 118 412 M198 242 C200 296, 202 354, 204 412"
-          stroke="#493023"
-          strokeWidth="2.4"
-          strokeOpacity="0.75"
+          strokeWidth="8"
           strokeLinecap="round"
         />
         <path
-          d="M158 290 C130 264, 102 246, 72 234 M160 278 C192 252, 220 236, 250 226 M154 242 C128 214, 108 194, 96 172 M158 238 C184 212, 204 194, 220 172"
+          d="M126 296 C100 270, 76 254, 48 242 M128 282 C158 258, 184 242, 212 232 M122 246 C98 220, 80 200, 68 178 M126 242 C150 216, 170 198, 186 176"
           stroke="#493023"
-          strokeWidth="4.2"
+          strokeWidth="4"
           strokeLinecap="round"
         />
         {[
-          "M48 228 C36 210, 54 184, 78 190 C90 168, 122 170, 128 192 C146 200, 144 228, 122 236 C104 246, 62 244, 48 228 Z",
-          "M92 174 C80 152, 104 126, 132 134 C146 112, 184 114, 194 138 C218 146, 214 178, 188 186 C166 198, 110 194, 92 174 Z",
-          "M178 180 C168 158, 194 138, 220 146 C236 132, 268 144, 266 170 C282 186, 262 214, 234 210 C210 216, 184 198, 178 180 Z",
-          "M112 220 C104 202, 128 184, 156 192 C174 182, 202 194, 198 216 C206 234, 180 248, 152 240 C128 242, 112 232, 112 220 Z",
+          "M32 234 C20 216, 38 190, 62 196 C74 174, 106 176, 112 198 C130 206, 128 234, 106 242 C88 252, 46 250, 32 234 Z",
+          "M68 180 C56 158, 80 132, 108 140 C122 118, 160 120, 170 144 C194 152, 190 184, 164 192 C142 204, 86 200, 68 180 Z",
+          "M148 186 C138 164, 164 144, 190 152 C206 138, 238 150, 236 176 C252 192, 232 220, 204 216 C180 222, 154 204, 148 186 Z",
+          "M88 226 C80 208, 104 190, 132 198 C150 188, 178 200, 174 222 C182 240, 156 254, 128 246 C104 248, 88 238, 88 226 Z",
         ].map((d, i) => (
           <path
             key={i}
@@ -92,197 +70,177 @@ export function HeritageMonument({
         ))}
       </g>
 
-      {/* Right Kerala Coconut Palms */}
+      {/* Right Background Trees beyond the Monastic Wall */}
       <g>
+        <path d="M1040 412 L1040 296 M1040 330 L1018 306 M1040 318 L1062 300" stroke="#493023" strokeWidth="4" strokeLinecap="round" />
         <path
-          d="M1010 412 Q1024 315 1046 218"
-          stroke="#493023"
-          strokeWidth="6.5"
-          strokeLinecap="round"
+          d="M1004 302 C994 286, 1012 264, 1032 268 C1042 248, 1072 252, 1076 274 C1092 282, 1086 308, 1064 310 C1042 316, 1014 312, 1004 302 Z"
+          fill="#493023"
+          fillOpacity="0.86"
         />
-        {[
-          "M1046 218 Q1004 198 972 218",
-          "M1046 218 Q1010 176 984 182",
-          "M1046 218 Q1042 168 1034 156",
-          "M1046 218 Q1084 182 1110 196",
-          "M1046 218 Q1090 210 1114 232",
-          "M1046 218 Q1068 232 1082 256",
-        ].map((d, i) => (
-          <path
-            key={i}
-            d={d}
-            stroke="#493023"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-        ))}
-
+        <path d="M1116 412 L1116 324 M1116 348 L1098 328 M1116 338 L1134 324" stroke="#493023" strokeWidth="3.5" strokeLinecap="round" />
         <path
-          d="M1108 412 Q1098 338 1116 268"
-          stroke="#493023"
-          strokeWidth="5"
-          strokeLinecap="round"
+          d="M1086 328 C1078 314, 1094 296, 1112 300 C1122 284, 1148 288, 1152 306 C1164 314, 1158 336, 1138 338 C1118 342, 1094 338, 1086 328 Z"
+          fill="#493023"
+          fillOpacity="0.8"
         />
-        {[
-          "M1116 268 Q1084 252 1062 268",
-          "M1116 268 Q1094 234 1076 238",
-          "M1116 268 Q1124 226 1122 216",
-          "M1116 268 Q1148 242 1166 254",
-          "M1116 268 Q1148 266 1166 284",
-        ].map((d, i) => (
-          <path
-            key={i}
-            d={d}
-            stroke="#493023"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-        ))}
       </g>
 
       {/* =====================================================================
-          INDIAN HERITAGE TEMPLE GOPURAM, MANDAPA & STEPPED GHAT
+          NALANDA & TAXILA MAHAVIHARA STEPPED BRICK UNIVERSITY COMPLEX
           ===================================================================== */}
       <g>
-        {/* Sacred Kalasha (Spire Finials) on Central Shikhara */}
-        {[610, 640, 670].map((kx) => (
-          <g key={kx}>
-            <line x1={kx} y1="54" x2={kx} y2="70" stroke="#493023" strokeWidth="1.8" />
-            <circle cx={kx} cy="62" r="3.5" fill="#D6A75C" stroke="#493023" strokeWidth="1.4" />
-            <path d={`M${kx - 5} 74 Q${kx} 66 ${kx + 5} 74 Z`} fill="#493023" />
-          </g>
-        ))}
-
-        {/* Barrel-Vaulted Shala Roof (Gopuram Crown) */}
+        {/* Central Great Stupa Dome (Sariputta / Dharmarajika Stupa Style) */}
         <path
-          d="M578 98 C578 70, 702 70, 702 98 Z"
+          d="M626 112 C626 84, 714 84, 714 112 Z"
           fill="#EFE7D8"
           stroke="#493023"
-          strokeWidth="2.4"
+          strokeWidth="2.2"
         />
-        <path
-          d="M570 98 L578 86 H702 L710 98 Z"
-          fill="#493023"
-        />
+        <rect x="614" y="112" width="112" height="12" fill="#F9F5ED" stroke="#493023" strokeWidth="2.2" />
 
-        {/* Gopuram Tier 1 (Carved Kudu Niches) */}
-        <rect x="556" y="98" width="168" height="34" fill="#F9F5ED" stroke="#493023" strokeWidth="2.2" />
-        {[578, 614, 640, 666, 702].map((nx, i) => (
+        <path
+          d="M578 186 C578 116, 762 116, 762 186 Z"
+          fill="#F9F5ED"
+          stroke="#493023"
+          strokeWidth="2.6"
+        />
+        {/* Brick drum courses on main dome */}
+        <path d="M585 168 Q670 156 755 168" stroke="#493023" strokeWidth="1.1" strokeOpacity="0.55" />
+        <path d="M598 150 Q670 138 742 150" stroke="#493023" strokeWidth="1.1" strokeOpacity="0.55" />
+        <path d="M618 134 Q670 124 722 134" stroke="#493023" strokeWidth="1" strokeOpacity="0.5" />
+
+        {/* Recessed Chaitya / Buddha Niches on Stupa Drum */}
+        {[614, 670, 726].map((nx, i) => (
           <g key={nx}>
             <path
-              d={`M${nx - 10} 132 V114 C${nx - 10} 104, ${nx + 10} 104, ${nx + 10} 114 V132 Z`}
-              fill={i === 2 ? "#762333" : "#493023"}
+              d={`M${nx - 10} 186 V164 C${nx - 10} 152, ${nx + 10} 152, ${nx + 10} 164 V186 Z`}
+              fill={i === 1 ? "#762333" : "#493023"}
             />
             <path
-              d={`M${nx - 5} 132 V117 C${nx - 5} 111, ${nx + 5} 111, ${nx + 5} 117 V132 Z`}
+              d={`M${nx - 5} 186 V167 C${nx - 5} 160, ${nx + 5} 160, ${nx + 5} 167 V186 Z`}
               fill="#F9F5ED"
             />
           </g>
         ))}
 
-        {/* Gopuram Tier 2 */}
-        <rect x="526" y="132" width="228" height="38" fill="#EFE7D8" stroke="#493023" strokeWidth="2.3" />
-        {[550, 588, 640, 692, 730].map((nx, i) => (
-          <g key={nx}>
+        {/* Corner Votive Stupas (Signature Nalanda Pyramid Corners) */}
+        {[
+          { x: 512, baseY: 222 },
+          { x: 828, baseY: 222 },
+        ].map((v, i) => (
+          <g key={i}>
             <path
-              d={`M${nx - 12} 170 V148 C${nx - 12} 138, ${nx + 12} 138, ${nx + 12} 148 V170 Z`}
-              fill={i === 2 ? "#762333" : "#493023"}
-            />
-            <path
-              d={`M${nx - 6} 170 V151 C${nx - 6} 145, ${nx + 6} 145, ${nx + 6} 151 V170 Z`}
+              d={`M${v.x - 24} ${v.baseY - 26} C${v.x - 24} ${v.baseY - 56}, ${v.x + 24} ${v.baseY - 56}, ${v.x + 24} ${v.baseY - 26} Z`}
               fill="#EFE7D8"
+              stroke="#493023"
+              strokeWidth="2.2"
+            />
+            <rect
+              x={v.x - 28}
+              y={v.baseY - 26}
+              width="56"
+              height="26"
+              fill="#F9F5ED"
+              stroke="#493023"
+              strokeWidth="2.2"
+            />
+            <path
+              d={`M${v.x - 8} ${v.baseY} V${v.baseY - 14} C${v.x - 8} ${v.baseY - 20}, ${v.x + 8} ${v.baseY - 20}, ${v.x + 8} ${v.baseY - 14} V${v.baseY} Z`}
+              fill="#493023"
             />
           </g>
         ))}
 
-        {/* Gopuram Tier 3 */}
-        <rect x="494" y="170" width="292" height="44" fill="#F9F5ED" stroke="#493023" strokeWidth="2.4" />
-        {[520, 566, 612, 668, 714, 760].map((nx) => (
-          <g key={nx}>
-            <rect x={nx - 10} y="182" width="20" height="32" fill="#493023" fillOpacity="0.88" />
-            <rect x={nx - 5} y="187" width="10" height="27" fill="#F9F5ED" />
-          </g>
-        ))}
-
-        {/* Flanking Traditional Kerala / Dravidian Mandapa Pavilions */}
-        {/* Left Pavilion */}
-        <polygon points="334,256 414,206 494,256" fill="#762333" fillOpacity="0.92" stroke="#493023" strokeWidth="2.2" />
-        <line x1="414" y1="194" x2="414" y2="206" stroke="#493023" strokeWidth="2" />
-        <circle cx="414" cy="194" r="3" fill="#D6A75C" stroke="#493023" strokeWidth="1.2" />
-        <rect x="348" y="256" width="132" height="58" fill="#EFE7D8" stroke="#493023" strokeWidth="2.2" />
-        {[368, 398, 430, 460].map((px) => (
-          <rect key={px} x={px - 4} y="256" width="8" height="58" fill="#493023" />
-        ))}
-
-        {/* Right Pavilion */}
-        <polygon points="786,256 866,206 946,256" fill="#762333" fillOpacity="0.92" stroke="#493023" strokeWidth="2.2" />
-        <line x1="866" y1="194" x2="866" y2="206" stroke="#493023" strokeWidth="2" />
-        <circle cx="866" cy="194" r="3" fill="#D6A75C" stroke="#493023" strokeWidth="1.2" />
-        <rect x="800" y="256" width="132" height="58" fill="#EFE7D8" stroke="#493023" strokeWidth="2.2" />
-        {[820, 850, 882, 912].map((px) => (
-          <rect key={px} x={px - 4} y="256" width="8" height="58" fill="#493023" />
-        ))}
-
-        {/* Central Pillared Mandapa Hall & Torana Gateway */}
-        <rect x="480" y="214" width="320" height="100" fill="#F9F5ED" stroke="#493023" strokeWidth="2.5" />
-        {/* Carved stone cornice */}
-        <rect x="472" y="214" width="336" height="12" fill="#493023" />
-        {/* Ornamental Torana Arch Entrance */}
-        <path
-          d="M592 314 V266 C592 234, 688 234, 688 266 V314 Z"
-          fill="#493023"
-        />
-        <path
-          d="M604 314 V270 C604 246, 676 246, 676 270 V314 Z"
-          fill="#762333"
-        />
-        {/* Inner sanctuary lamp glow */}
-        <path
-          d="M624 314 V282 C624 268, 656 268, 656 282 V314 Z"
-          fill="#F9F5ED"
-          fillOpacity="0.18"
-        />
-        {/* Carved pillars flanking the central gateway */}
-        {[504, 536, 568, 712, 744, 776].map((px) => (
+        {/* Upper Brick Terrace with Pilastered Niches (Nalanda Facade) */}
+        <rect x="470" y="186" width="400" height="36" fill="#EFE7D8" stroke="#493023" strokeWidth="2.4" />
+        {[494, 534, 574, 614, 726, 766, 806, 846].map((px) => (
           <g key={px}>
-            <rect x={px - 5} y="226" width="10" height="88" fill="#EFE7D8" stroke="#493023" strokeWidth="1.8" />
-            <rect x={px - 8} y="226" width="16" height="7" fill="#493023" />
-            <rect x={px - 8} y="307" width="16" height="7" fill="#493023" />
+            <rect x={px - 7} y="194" width="14" height="28" fill="#493023" fillOpacity="0.82" />
+            <rect x={px - 3} y="198" width="6" height="24" fill="#F9F5ED" />
           </g>
         ))}
 
-        {/* Grand Stepped Adhisthana (Stone Plinth & Ghat Terraces) */}
-        <rect x="260" y="314" width="760" height="24" fill="#EFE7D8" stroke="#493023" strokeWidth="2.4" />
-        <rect x="210" y="338" width="860" height="32" fill="#F9F5ED" stroke="#493023" strokeWidth="2.4" />
-        <rect x="160" y="370" width="960" height="42" fill="#EFE7D8" stroke="#493023" strokeWidth="2.5" />
-
-        {/* Stone masonry courses across plinth */}
-        {[326, 354, 384, 398].map((y) => (
-          <line key={y} x1="170" y1={y} x2="1110" y2={y} stroke="#493023" strokeWidth="1" strokeOpacity="0.45" />
+        {/* Middle Stepped Brick Terrace */}
+        <rect x="404" y="222" width="532" height="44" fill="#F9F5ED" stroke="#493023" strokeWidth="2.4" />
+        {[236, 250].map((y) => (
+          <line key={y} x1="404" y1={y} x2="936" y2={y} stroke="#493023" strokeWidth="1" strokeOpacity="0.5" />
+        ))}
+        {[432, 472, 512, 552, 788, 828, 868, 908].map((px) => (
+          <path
+            key={px}
+            d={`M${px - 9} 266 V240 C${px - 9} 232, ${px + 9} 232, ${px + 9} 240 V266 Z`}
+            fill="#493023"
+            fillOpacity="0.86"
+          />
         ))}
 
-        {/* Central Monumental Temple Steps */}
+        {/* Lower Monastic Vihara Wings (Scholar Cells & Colonnaded Courtyard) */}
+        {/* Left Vihara Wing */}
+        <rect x="176" y="266" width="248" height="72" fill="#EFE7D8" stroke="#493023" strokeWidth="2.4" />
+        <rect x="168" y="260" width="260" height="10" fill="#762333" stroke="#493023" strokeWidth="1.8" />
+        {[206, 248, 290, 332, 374].map((cx) => (
+          <g key={cx}>
+            <rect x={cx - 11} y="286" width="22" height="52" fill="#493023" />
+            <rect x={cx - 6} y="291" width="12" height="47" fill="#6C5040" fillOpacity="0.45" />
+          </g>
+        ))}
+
+        {/* Right Vihara Wing */}
+        <rect x="916" y="266" width="164" height="72" fill="#EFE7D8" stroke="#493023" strokeWidth="2.4" />
+        <rect x="912" y="260" width="174" height="10" fill="#762333" stroke="#493023" strokeWidth="1.8" />
+        {[946, 988, 1030].map((cx) => (
+          <g key={cx}>
+            <rect x={cx - 11} y="286" width="22" height="52" fill="#493023" />
+            <rect x={cx - 6} y="291" width="12" height="47" fill="#6C5040" fillOpacity="0.45" />
+          </g>
+        ))}
+
+        {/* Central Sanctuary & Lecture Courtyard Terrace */}
+        <rect x="424" y="266" width="492" height="72" fill="#F9F5ED" stroke="#493023" strokeWidth="2.4" />
+        {/* Fine brick horizontal courses */}
+        {[280, 294, 308, 322].map((y) => (
+          <line key={y} x1="424" y1={y} x2="916" y2={y} stroke="#493023" strokeWidth="1" strokeOpacity="0.4" />
+        ))}
+
+        {/* Grand Brick Plinth Platform */}
+        <rect x="148" y="338" width="956" height="74" fill="#F9F5ED" stroke="#493023" strokeWidth="2.6" />
+        {[352, 366, 380, 394].map((y) => (
+          <line key={y} x1="148" y1={y} x2="1104" y2={y} stroke="#493023" strokeWidth="1.1" strokeOpacity="0.45" />
+        ))}
+        {/* Alternating brick joints */}
+        {Array.from({ length: 24 }).map((_, i) => {
+          const x = 176 + i * 38;
+          return (
+            <g key={x} stroke="#493023" strokeWidth="1" strokeOpacity="0.35">
+              <line x1={x} y1="338" x2={x} y2="366" />
+              <line x1={x + 19} y1="366" x2={x + 19} y2="394" />
+            </g>
+          );
+        })}
+
+        {/* Monumental Central Nalanda Staircase ascending from Courtyard */}
         <g>
           <polygon
-            points="546,412 586,314 694,314 734,412"
-            fill="#F9F5ED"
+            points="572,412 612,222 728,222 768,412"
+            fill="#EFE7D8"
             stroke="#493023"
-            strokeWidth="2.4"
+            strokeWidth="2.5"
           />
-          {Array.from({ length: 7 }).map((_, i) => {
-            const y = 326 + i * 12.5;
-            const x1 = 582 - i * 5.2;
-            const x2 = 698 + i * 5.2;
+          {Array.from({ length: 13 }).map((_, step) => {
+            const y = 236 + step * 14;
+            const x1 = 609 - step * 3;
+            const x2 = 731 + step * 3;
             return (
-              <g key={i}>
-                <rect x={x1} y={y - 4} width={x2 - x1} height="4" fill="#493023" fillOpacity="0.82" />
-                <line x1={x1} y1={y} x2={x2} y2={y} stroke="#493023" strokeWidth="1.4" />
+              <g key={step}>
+                <rect x={x1} y={y - 4.5} width={x2 - x1} height="4.5" fill="#493023" fillOpacity="0.82" />
+                <line x1={x1} y1={y} x2={x2} y2={y} stroke="#493023" strokeWidth="1.5" />
               </g>
             );
           })}
         </g>
 
-        {/* Ground Plinth Line */}
+        {/* Ground Line */}
         <line x1="28" y1="412" x2="1172" y2="412" stroke="#493023" strokeWidth="3" strokeLinecap="round" />
       </g>
     </svg>
