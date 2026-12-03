@@ -38,7 +38,11 @@ export function HighlightsSection() {
             const Icon = ICON_MAP[item.iconName];
             return (
               <StaggerItem key={item.id}>
-                <article className="h-full bg-white border border-gold/50 p-6 flex flex-col justify-between hover:border-maroon/60 transition-colors group">
+                <article className="relative h-full bg-white border border-gold/55 p-6 flex flex-col justify-between hover:border-maroon/65 hover:shadow-[0_12px_30px_-16px_rgba(73,48,35,0.22)] transition-all duration-300 group overflow-hidden">
+                  <span
+                    className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-maroon via-gold to-maroon scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"
+                    aria-hidden="true"
+                  />
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className="inline-flex items-center justify-center w-10 h-10 border border-gold/60 bg-cream text-maroon group-hover:bg-maroon group-hover:text-white transition-colors duration-200">

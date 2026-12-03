@@ -36,12 +36,17 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 border-b ${
+      className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
         scrolled
-          ? "bg-white/95 backdrop-blur-sm border-gold/60 shadow-sm"
-          : "bg-cream/95 backdrop-blur-sm border-gold/35"
+          ? "bg-white/95 backdrop-blur-md border-gold/65 shadow-[0_4px_24px_-12px_rgba(73,48,35,0.18)]"
+          : "bg-cream/95 backdrop-blur-sm border-gold/40"
       }`}
     >
+      {/* Top 2px Heritage Gold & Maroon Accent Line */}
+      <div
+        className="h-[2.5px] w-full bg-gradient-to-r from-maroon via-gold to-maroon"
+        aria-hidden="true"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20 gap-3">
           {/* Official Logos Lockup */}
@@ -100,7 +105,7 @@ export function Header() {
           <div className="flex items-center gap-3 shrink-0">
             <a
               href={SITE_META.registrationUrl}
-              className="hidden sm:inline-flex items-center gap-2.5 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs md:text-sm uppercase tracking-wider px-5 py-2.5 rounded-full border border-gold/40 transition-colors"
+              className="hidden sm:inline-flex items-center gap-2.5 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs tracking-[0.12em] uppercase px-5 py-2.5 rounded-full border border-gold/50 shadow-[0_2px_10px_-3px_rgba(118,35,51,0.35)] transition-all duration-300 hover:-translate-y-0.5"
             >
               <UserCheck className="w-4 h-4 text-gold-muted" aria-hidden="true" />
               <span className="h-3.5 w-px bg-gold/60" aria-hidden="true" />

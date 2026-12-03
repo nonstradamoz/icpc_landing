@@ -62,7 +62,14 @@ export function HeroSection() {
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Official Institutional & ICPC Foundation Lockup */}
         <motion.div {...fadeIn(0)} className="inline-flex flex-col items-center mb-6 max-w-full">
-          <div className="flex items-center justify-center gap-3 sm:gap-5 bg-white/90 px-4 py-2.5 sm:px-5 sm:py-3 border border-gold/50 shadow-xs max-w-full">
+          <p className="font-editorial italic text-sm sm:text-base text-burnt-orange tracking-wide mb-3">
+            Official Asia West Regional Contest Site
+          </p>
+          <div className="relative flex items-center justify-center gap-3 sm:gap-5 bg-white/95 px-4 py-2.5 sm:px-6 sm:py-3 border border-gold/60 shadow-[0_8px_30px_-14px_rgba(73,48,35,0.18)] max-w-full">
+            <span
+              className="absolute inset-1 border border-gold/25 pointer-events-none"
+              aria-hidden="true"
+            />
             <div className="relative h-8 w-28 sm:h-11 sm:w-40 md:h-12 md:w-44 shrink-0">
               <Image
                 src="/images/logos/amrita.jpg"
@@ -113,7 +120,7 @@ export function HeroSection() {
         {/* Event Date & Venue Strip */}
         <motion.div
           {...fadeIn(0.16)}
-          className="mt-5 sm:mt-6 inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-6 bg-white/85 border border-gold/50 px-4 py-2.5 sm:px-6 text-xs sm:text-sm text-brown w-full max-w-md sm:w-auto sm:max-w-none"
+          className="mt-5 sm:mt-6 inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-6 bg-white/90 border border-gold/55 shadow-[0_4px_20px_-12px_rgba(73,48,35,0.16)] px-4 py-2.5 sm:px-6 text-xs sm:text-sm text-brown w-full max-w-md sm:w-auto sm:max-w-none"
         >
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-brick shrink-0" aria-hidden="true" />
@@ -134,7 +141,7 @@ export function HeroSection() {
           <a
             href={SITE_META.registrationUrl}
             id="register"
-            className="inline-flex items-center justify-center gap-3 bg-brick hover:bg-brick-dark text-white font-heading font-bold text-sm uppercase tracking-wider px-8 py-3.5 rounded-full border border-gold/40 transition-all duration-200 hover:-translate-y-0.5 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-3 bg-brick hover:bg-brick-dark text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] px-8 py-3.5 rounded-full border border-gold/50 shadow-[0_8px_22px_-8px_rgba(183,43,29,0.5)] transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
           >
             <UserCheck className="w-4 h-4 text-gold-muted" aria-hidden="true" />
             <span className="h-4 w-px bg-gold/60" aria-hidden="true" />
@@ -143,7 +150,7 @@ export function HeroSection() {
 
           <a
             href="#schedule"
-            className="inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-dark text-maroon font-heading font-bold text-sm uppercase tracking-wider px-7 py-3.5 border border-maroon/35 hover:border-maroon transition-all duration-200 hover:-translate-y-0.5 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-dark text-maroon font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] px-7 py-3.5 border border-maroon/40 hover:border-maroon transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
           >
             <span>View Schedule</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

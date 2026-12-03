@@ -26,13 +26,16 @@ export function GallerySection() {
         </Reveal>
 
         <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {GALLERY_ITEMS.map((item) => (
+          {GALLERY_ITEMS.map((item, idx) => (
             <StaggerItem key={item.id}>
-              <figure className="h-full bg-white border border-gold/55 p-3 flex flex-col group hover:border-maroon/60 transition-colors">
-                <div className="relative aspect-[4/3] w-full overflow-hidden border border-gold/30 bg-cream">
-                  <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105">
+              <figure className="h-full bg-white border border-gold/55 p-3 flex flex-col group hover:border-maroon/65 hover:shadow-[0_12px_30px_-16px_rgba(73,48,35,0.22)] transition-all duration-300">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border border-gold/35 bg-cream">
+                  <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-105">
                     <GalleryArtwork id={item.id} />
                   </div>
+                  <span className="absolute top-2 right-2 bg-white/90 border border-gold/50 px-2 py-0.5 text-[10px] font-heading font-semibold tracking-widest text-maroon">
+                    FIG. 0{idx + 1}
+                  </span>
                 </div>
                 <figcaption className="pt-3.5 pb-1.5 px-1 flex-1 flex flex-col justify-between">
                   <div>

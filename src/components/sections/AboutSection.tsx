@@ -42,22 +42,28 @@ export function AboutSection() {
 
           {/* Key Facts Editorial Ledger */}
           <Reveal className="lg:col-span-5" delay={0.12}>
-            <div className="bg-cream border border-gold/60 p-6 sm:p-8 relative">
+            <div className="bg-cream border border-gold/65 p-6 sm:p-8 relative shadow-[0_12px_36px_-18px_rgba(73,48,35,0.2)]">
               {/* Subtle inner heritage frame */}
               <div
-                className="absolute inset-2 border border-gold/25 pointer-events-none"
+                className="absolute inset-2 border border-gold/30 pointer-events-none"
                 aria-hidden="true"
               />
-              <h3 className="font-heading font-bold text-sm uppercase tracking-[0.15em] text-maroon mb-6 pb-3 border-b border-gold/50">
-                Regional Overview
-              </h3>
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-gold/50">
+                <h3 className="font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.18em] text-maroon">
+                  Regional Overview
+                </h3>
+                <span className="w-2 h-2 rotate-45 bg-gold" aria-hidden="true" />
+              </div>
               <dl className="divide-y divide-gold/35">
                 {ABOUT_CONTENT.keyFacts.map((fact) => (
-                  <div key={fact.label} className="py-3.5 first:pt-0 last:pb-0">
-                    <dt className="text-xs font-heading font-semibold uppercase tracking-wider text-burnt-orange">
+                  <div
+                    key={fact.label}
+                    className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
+                  >
+                    <dt className="text-[11px] font-heading font-semibold uppercase tracking-[0.14em] text-burnt-orange shrink-0">
                       {fact.label}
                     </dt>
-                    <dd className="mt-1 text-sm md:text-base font-medium text-brown">
+                    <dd className="text-sm font-medium text-brown sm:text-right tabular-nums">
                       {fact.value}
                     </dd>
                   </div>

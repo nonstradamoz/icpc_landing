@@ -21,9 +21,13 @@ export function SponsorsSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          {/* Reference ID Card inspired bordered sponsor frame */}
-          <div className="relative border border-brown/25 bg-cream/40 px-6 py-10 sm:px-10 sm:py-12">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-maroon text-white font-heading font-bold text-xs uppercase tracking-[0.2em] px-5 py-1 rounded-full border border-gold/50">
+          {/* Reference ID Card inspired bordered sponsor plaque */}
+          <div className="relative border border-gold/70 bg-cream/45 px-6 py-10 sm:px-10 sm:py-12 shadow-[0_14px_38px_-20px_rgba(73,48,35,0.22)]">
+            <div
+              className="absolute inset-2 border border-gold/30 pointer-events-none"
+              aria-hidden="true"
+            />
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-maroon text-white font-heading font-bold text-xs uppercase tracking-[0.22em] px-6 py-1 rounded-full border border-gold/60 shadow-xs">
               Sponsors
             </div>
 
