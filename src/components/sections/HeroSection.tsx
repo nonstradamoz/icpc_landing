@@ -33,12 +33,12 @@ export function HeroSection() {
       <MandalaCorner
         variant="outline"
         position="top-left"
-        className="absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 opacity-85"
+        className="absolute top-0 left-0 w-24 h-24 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 opacity-50 sm:opacity-80"
       />
       <MandalaCorner
         variant="outline"
         position="top-right"
-        className="absolute top-0 right-0 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 opacity-85"
+        className="absolute top-0 right-0 w-24 h-24 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 opacity-50 sm:opacity-80"
       />
 
       {/* Gold Sparkle Ornaments */}
@@ -61,31 +61,31 @@ export function HeroSection() {
       {/* Main Hero Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Official Institutional & ICPC Foundation Lockup */}
-        <motion.div {...fadeIn(0)} className="inline-flex flex-col items-center mb-6">
-          <div className="flex items-center justify-center gap-4 sm:gap-6 bg-white/90 px-5 py-3 border border-gold/50 shadow-xs">
-            <div className="relative h-10 w-36 sm:h-12 sm:w-44">
+        <motion.div {...fadeIn(0)} className="inline-flex flex-col items-center mb-6 max-w-full">
+          <div className="flex items-center justify-center gap-3 sm:gap-5 bg-white/90 px-4 py-2.5 sm:px-5 sm:py-3 border border-gold/50 shadow-xs max-w-full">
+            <div className="relative h-8 w-28 sm:h-11 sm:w-40 md:h-12 md:w-44 shrink-0">
               <Image
                 src="/images/logos/amrita.jpg"
                 alt="Amrita Vishwa Vidyapeetham"
                 fill
-                sizes="176px"
+                sizes="(max-width: 640px) 112px, 176px"
                 className="object-contain"
                 priority
               />
             </div>
-            <span className="h-8 w-px bg-gold/60" aria-hidden="true" />
-            <div className="relative h-10 w-16 sm:h-12 sm:w-20">
+            <span className="h-7 sm:h-8 w-px bg-gold/60 shrink-0" aria-hidden="true" />
+            <div className="relative h-8 w-14 sm:h-11 sm:w-18 md:h-12 md:w-20 shrink-0">
               <Image
                 src="/images/logos/icpc-foundation.png"
                 alt="ICPC Foundation"
                 fill
-                sizes="80px"
+                sizes="(max-width: 640px) 56px, 80px"
                 className="object-contain"
                 priority
               />
             </div>
           </div>
-          <p className="mt-2.5 text-[11px] sm:text-xs font-medium tracking-widest uppercase text-brown-muted">
+          <p className="mt-2.5 text-[10px] sm:text-xs font-medium tracking-wider sm:tracking-widest uppercase text-brown-muted px-2">
             {SITE_META.campuses}
           </p>
         </motion.div>
@@ -95,17 +95,17 @@ export function HeroSection() {
           {...fadeIn(0.06)}
           className="font-heading font-extrabold text-maroon tracking-tight leading-none"
         >
-          <span className="block text-5xl sm:text-7xl md:text-8xl tracking-[0.06em]">
+          <span className="block text-[clamp(2.75rem,9vw,5.75rem)] tracking-[0.06em]">
             {SITE_META.eventTitle}
           </span>
-          <span className="block mt-3 text-lg sm:text-2xl md:text-3xl font-bold tracking-[0.16em] text-maroon/95">
+          <span className="block mt-2.5 sm:mt-3 text-sm sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-[0.1em] sm:tracking-[0.16em] leading-snug text-maroon/95">
             {SITE_META.eventSubtitle}
           </span>
         </motion.h1>
 
         <motion.div {...fadeIn(0.12)}>
-          <OrnamentalDivider className="my-5" />
-          <p className="max-w-xl mx-auto font-editorial italic text-xl sm:text-2xl text-brown leading-relaxed">
+          <OrnamentalDivider className="my-4 sm:my-5" />
+          <p className="max-w-xl mx-auto font-editorial italic text-lg sm:text-2xl text-brown leading-relaxed px-2">
             {SITE_META.tagline}
           </p>
         </motion.div>
@@ -113,7 +113,7 @@ export function HeroSection() {
         {/* Event Date & Venue Strip */}
         <motion.div
           {...fadeIn(0.16)}
-          className="mt-6 inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 bg-white/85 border border-gold/50 px-6 py-2.5 text-sm text-brown"
+          className="mt-5 sm:mt-6 inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-6 bg-white/85 border border-gold/50 px-4 py-2.5 sm:px-6 text-xs sm:text-sm text-brown w-full max-w-md sm:w-auto sm:max-w-none"
         >
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-brick shrink-0" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function HeroSection() {
         {/* Primary & Secondary CTAs */}
         <motion.div
           {...fadeIn(0.2)}
-          className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-sm sm:max-w-none mx-auto"
         >
           <a
             href={SITE_META.registrationUrl}
@@ -165,7 +165,7 @@ export function HeroSection() {
       <MandalaCorner
         variant="medallion"
         position="bottom-left"
-        className="hidden sm:block absolute bottom-0 left-0 w-36 h-36 md:w-48 md:h-48 z-20"
+        className="hidden md:block absolute bottom-0 left-0 w-36 h-36 lg:w-48 lg:h-48 z-20"
       />
     </section>
   );

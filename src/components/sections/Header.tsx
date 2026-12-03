@@ -43,28 +43,28 @@ export function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 md:h-20 gap-4">
+        <div className="flex items-center justify-between h-16 md:h-20 gap-3">
           {/* Official Logos Lockup */}
           <a
             href="#home"
-            className="flex items-center gap-3 shrink-0 group"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0 group"
             aria-label="ICPC Asia West Amritapuri Regionals 2026 Home"
           >
-            <div className="relative h-9 w-28 sm:h-10 sm:w-32">
+            <div className="relative h-8 w-24 sm:h-10 sm:w-32">
               <Image
                 src="/images/logos/amrita.jpg"
                 alt="Amrita Vishwa Vidyapeetham"
                 fill
-                sizes="128px"
+                sizes="(max-width: 640px) 96px, 128px"
                 className="object-contain object-left"
                 priority
               />
             </div>
             <span
-              className="h-7 w-px bg-gold/70 hidden xs:inline-block"
+              className="h-6 sm:h-7 w-px bg-gold/70 shrink-0"
               aria-hidden="true"
             />
-            <div className="relative h-8 w-14 sm:h-9 sm:w-16">
+            <div className="relative h-7 w-12 sm:h-9 sm:w-16">
               <Image
                 src="/images/logos/icpc-foundation.png"
                 alt="ICPC Foundation"
