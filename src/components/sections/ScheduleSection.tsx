@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SCHEDULE_EVENTS } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 
-const DAY_FILTERS = ["All", "Dec 31", "Jan 1"] as const;
+const DAY_FILTERS = ["All", "Dec 31", "Day 1", "Day 2"] as const;
 type DayFilter = (typeof DAY_FILTERS)[number];
 
 export function ScheduleSection() {
@@ -32,7 +32,7 @@ export function ScheduleSection() {
               <SectionHeading
                 eyebrow="Event Itinerary"
                 title="Event Schedule"
-                subtitle="December 31, 2026 – January 1, 2027 · Amritapuri Campus."
+                subtitle="December 31, 2026 – January 2, 2027 · Amritapuri Campus."
                 align="left"
                 headingId="schedule-heading"
               />
