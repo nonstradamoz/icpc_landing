@@ -38,7 +38,7 @@ export function VenueSection() {
             </address>
 
             <div className="border-t border-gold/55 pt-5">
-              <h4 className="font-heading font-bold text-xs uppercase tracking-[0.18em] text-maroon mb-4">
+              <h4 className="font-heading font-bold text-xs uppercase tracking-widest text-maroon mb-4">
                 Travel &amp; Accommodation
               </h4>
               <dl className="divide-y divide-gold/35">
@@ -47,7 +47,7 @@ export function VenueSection() {
                     key={note.mode}
                     className="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6"
                   >
-                    <dt className="text-xs font-heading font-semibold uppercase tracking-wider text-burnt-orange w-24 shrink-0">
+                    <dt className="text-xs font-heading font-semibold tracking-wide text-burnt-orange w-24 shrink-0">
                       {note.mode}
                     </dt>
                     <dd className="text-sm text-brown-muted leading-relaxed">
@@ -60,13 +60,15 @@ export function VenueSection() {
           </Reveal>
 
           {/* Clean Architectural Map Frame */}
-          <Reveal className="lg:col-span-6 lg:pt-4" delay={0.1}>
+          <Reveal className="lg:col-span-6 lg:pt-4" delay={0.08}>
             <div className="bg-white border border-gold/55 p-3">
               <div className="min-h-[340px] bg-cream/60 border border-gold/35 flex flex-col items-center justify-center p-8 text-center">
-                <div className="w-11 h-11 mb-4 rounded-full border border-maroon/40 flex items-center justify-center text-maroon">
-                  <MapPin className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
-                </div>
-                <p className="font-heading font-bold text-sm text-maroon uppercase tracking-[0.16em] mb-2">
+                <MapPin
+                  className="w-6 h-6 text-maroon mb-3"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <p className="font-heading font-bold text-sm text-maroon tracking-wide mb-2">
                   Campus Location Map
                 </p>
                 <p className="text-sm text-brown-muted max-w-xs mb-6 leading-relaxed">
@@ -76,7 +78,7 @@ export function VenueSection() {
                   href="https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Amritapuri"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs uppercase tracking-[0.14em] px-6 py-3 rounded-full transition-colors duration-300"
+                  className="inline-flex items-center gap-2 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs tracking-wide px-6 py-3 rounded-sm transition-colors duration-200"
                 >
                   <span>Open in Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

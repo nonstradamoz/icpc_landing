@@ -21,7 +21,7 @@ export function HeroSection() {
       : {
           initial: { opacity: 0 },
           animate: { opacity: 1 },
-          transition: { duration: 0.95, delay, ease: HERO_EASE },
+          transition: { duration: 0.75, delay, ease: HERO_EASE },
         };
 
   return (
@@ -41,15 +41,13 @@ export function HeroSection() {
         className="absolute top-0 right-0 w-24 h-24 sm:w-44 sm:h-44 md:w-56 md:h-56 opacity-45 sm:opacity-70"
       />
 
-      {/* Restrained Gold Sparkle Accents */}
+      {/* Static Gold Sparkle Accents */}
       <GoldSparkle
         size="md"
-        animated
         className="hidden md:block absolute top-28 right-[13%] opacity-65"
       />
       <GoldSparkle
         size="sm"
-        animated
         className="hidden lg:block absolute top-64 left-[11%] opacity-60"
       />
 
@@ -57,7 +55,7 @@ export function HeroSection() {
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Official Institutional & ICPC Foundation Lockup */}
         <motion.div {...fadeIn(0)} className="inline-flex flex-col items-center mb-7 max-w-full">
-          <p className="font-editorial italic text-sm sm:text-base text-burnt-orange tracking-wide mb-3">
+          <p className="font-editorial italic text-sm sm:text-base text-burnt-orange mb-3">
             Official Asia West Regional Contest Site
           </p>
           <div className="flex items-center justify-center gap-4 sm:gap-6 px-3 py-1.5 max-w-full">
@@ -83,7 +81,7 @@ export function HeroSection() {
               />
             </div>
           </div>
-          <p className="mt-2 text-[10px] sm:text-[11px] font-medium tracking-[0.16em] uppercase text-brown-muted px-2">
+          <p className="mt-2 text-xs font-medium tracking-wide text-brown-muted px-2">
             {SITE_META.campuses}
           </p>
         </motion.div>
@@ -93,10 +91,10 @@ export function HeroSection() {
           {...fadeIn(0.08)}
           className="font-heading font-extrabold text-maroon tracking-tight leading-none"
         >
-          <span className="block text-[clamp(2.75rem,8.5vw,5.5rem)] tracking-[0.06em]">
+          <span className="block text-5xl sm:text-6xl md:text-7xl tracking-wider">
             {SITE_META.eventTitle}
           </span>
-          <span className="block mt-3 text-sm sm:text-xl md:text-2xl font-bold tracking-[0.12em] sm:tracking-[0.18em] leading-snug text-maroon/95">
+          <span className="block mt-3 text-base sm:text-xl md:text-2xl font-bold tracking-widest leading-snug text-maroon/95">
             {SITE_META.eventSubtitle}
           </span>
         </motion.h1>
@@ -115,12 +113,12 @@ export function HeroSection() {
         >
           <div className="flex items-center gap-2">
             <Calendar className="w-3.5 h-3.5 text-brick shrink-0" aria-hidden="true" />
-            <span className="font-medium tracking-wide">{SITE_META.datePlaceholder}</span>
+            <span className="font-medium">{SITE_META.datePlaceholder}</span>
           </div>
           <span className="hidden sm:inline-block h-3.5 w-px bg-gold/70" aria-hidden="true" />
           <div className="flex items-center gap-2">
             <MapPin className="w-3.5 h-3.5 text-brick shrink-0" aria-hidden="true" />
-            <span className="font-medium tracking-wide">{SITE_META.venuePlaceholder}</span>
+            <span className="font-medium">{SITE_META.venuePlaceholder}</span>
           </div>
         </motion.div>
 
@@ -132,7 +130,7 @@ export function HeroSection() {
           <a
             href={SITE_META.registrationUrl}
             id="register"
-            className="inline-flex items-center justify-center gap-3 bg-brick hover:bg-brick-dark text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] px-8 py-3.5 rounded-full border border-gold/45 transition-colors duration-300 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-3 bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs sm:text-sm tracking-wide px-8 py-3.5 rounded-full border border-gold/45 transition-colors duration-200 w-full sm:w-auto"
           >
             <UserCheck className="w-4 h-4 text-gold-muted" aria-hidden="true" />
             <span className="h-3.5 w-px bg-gold/60" aria-hidden="true" />
@@ -141,7 +139,7 @@ export function HeroSection() {
 
           <a
             href="#schedule"
-            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/80 text-maroon font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] px-7 py-3.5 border border-maroon/40 hover:border-maroon transition-colors duration-300 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/80 text-maroon font-heading font-semibold text-xs sm:text-sm tracking-wide px-7 py-3.5 rounded-sm border border-maroon/40 hover:border-maroon transition-colors duration-200 w-full sm:w-auto"
           >
             <span>View Schedule</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -153,7 +151,7 @@ export function HeroSection() {
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.1, delay: 0.3, ease: HERO_EASE }}
+        transition={{ duration: 0.9, delay: 0.28, ease: HERO_EASE }}
         className="relative mt-10 md:mt-14 w-full max-w-6xl mx-auto px-2 sm:px-6"
       >
         <HeritageMonument className="w-full max-h-[300px] md:max-h-[350px]" />

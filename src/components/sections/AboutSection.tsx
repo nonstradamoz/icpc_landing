@@ -19,13 +19,13 @@ export function AboutSection() {
               align="left"
               headingId="about-heading"
             />
-            <p className="font-editorial text-2xl md:text-[26px] leading-snug text-maroon font-medium mb-6">
+            <p className="font-editorial text-2xl leading-snug text-maroon font-medium mb-5 max-w-2xl">
               {ABOUT_CONTENT.lead}
             </p>
             {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className="text-brown-muted text-base md:text-lg leading-relaxed"
+                className="text-brown-muted text-base leading-relaxed max-w-2xl"
               >
                 {paragraph}
               </p>
@@ -33,9 +33,9 @@ export function AboutSection() {
           </Reveal>
 
           {/* Clean Hairline Editorial Ledger */}
-          <Reveal className="lg:col-span-5 lg:pt-6" delay={0.1}>
+          <Reveal className="lg:col-span-5 lg:pt-6" delay={0.08}>
             <div className="border-t-2 border-maroon pt-5">
-              <h3 className="font-heading font-bold text-xs uppercase tracking-[0.2em] text-maroon mb-4">
+              <h3 className="font-heading font-bold text-xs uppercase tracking-widest text-maroon mb-4">
                 Regional Overview
               </h3>
               <dl className="divide-y divide-gold/40 border-b border-gold/40">
@@ -44,7 +44,7 @@ export function AboutSection() {
                     key={fact.label}
                     className="py-4 flex items-baseline justify-between gap-6"
                   >
-                    <dt className="text-[11px] font-heading font-semibold uppercase tracking-[0.14em] text-burnt-orange shrink-0">
+                    <dt className="text-xs font-heading font-semibold tracking-wide text-burnt-orange shrink-0">
                       {fact.label}
                     </dt>
                     <dd className="text-sm font-medium text-brown text-right tabular-nums">

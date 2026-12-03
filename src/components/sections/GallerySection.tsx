@@ -1,11 +1,6 @@
 import React from "react";
 import { GALLERY_ITEMS } from "@/data/eventData";
-import {
-  Reveal,
-  SectionHeading,
-  StaggerGrid,
-  StaggerItem,
-} from "@/components/ui/MotionPrimitives";
+import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 import { GalleryArtwork } from "@/components/decorative/GalleryArtwork";
 
 export function GallerySection() {
@@ -26,32 +21,34 @@ export function GallerySection() {
           />
         </Reveal>
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {GALLERY_ITEMS.map((item) => (
-            <StaggerItem key={item.id}>
-              <figure className="h-full flex flex-col group">
-                <div className="relative aspect-[4/3] w-full overflow-hidden border border-gold/55 bg-white p-1.5 transition-colors duration-300 group-hover:border-maroon/60">
+        <Reveal delay={0.08}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            {GALLERY_ITEMS.map((item) => (
+              <figure key={item.id} className="flex flex-col group">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-gold/55 bg-white p-2 transition-colors duration-200 group-hover:border-maroon/60">
                   <div className="w-full h-full overflow-hidden">
-                    <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                    <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                       <GalleryArtwork id={item.id} />
                     </div>
                   </div>
                 </div>
-                <figcaption className="pt-3.5 flex-1">
-                  <span className="text-[11px] font-heading font-semibold uppercase tracking-[0.16em] text-burnt-orange">
+                <figcaption className="pt-3.5 flex items-baseline justify-between gap-4 border-b border-gold/35 pb-3">
+                  <div>
+                    <h3 className="font-heading font-bold text-base text-maroon">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-brown-muted mt-0.5">
+                      {item.caption}
+                    </p>
+                  </div>
+                  <span className="text-xs font-editorial italic text-burnt-orange shrink-0">
                     {item.category}
                   </span>
-                  <h3 className="font-heading font-bold text-base text-maroon mt-0.5 mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-brown-muted leading-relaxed">
-                    {item.caption}
-                  </p>
                 </figcaption>
               </figure>
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

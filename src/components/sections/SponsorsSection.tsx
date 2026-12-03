@@ -47,7 +47,7 @@ export function SponsorsSection() {
                   />
                 </div>
                 <span
-                  className={`mt-5 text-[10px] font-heading font-semibold uppercase tracking-[0.2em] ${
+                  className={`mt-5 text-xs font-heading font-medium tracking-wider ${
                     sponsor.darkSurface ? "text-gold-muted" : "text-brown-muted"
                   }`}
                 >

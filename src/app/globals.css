@@ -38,12 +38,6 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 /* Accessible skip link */
 .skip-link {
   position: fixed;
@@ -56,7 +50,7 @@ html {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.875rem;
-  border: 2px solid var(--color-gold);
+  border: 1px solid var(--color-gold);
   text-decoration: none;
   transition: inset-block-start 0.15s ease;
 }
@@ -69,22 +63,20 @@ html {
 
 /* High-contrast accessible focus ring */
 :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
-  outline: 3px solid var(--color-maroon);
+  outline: 2px solid var(--color-maroon);
   outline-offset: 3px;
 }
 
-/* Subtle vintage paper grain overlay */
+/* Subtle archival paper grain */
 .paper-grain {
   background-image: radial-gradient(
-      rgba(73, 48, 35, 0.035) 1px,
-      transparent 0
-    ),
-    radial-gradient(rgba(214, 167, 92, 0.04) 1px, transparent 0);
+    rgba(73, 48, 35, 0.03) 1px,
+    transparent 0
+  );
   background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
 }
 
-/* Modern <details> accordion smooth intrinsic-size animation (progressive enhancement) */
+/* Native <details> accordion smooth intrinsic-size animation */
 .heritage-accordion details::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;
@@ -97,36 +89,17 @@ html {
 
 @media (prefers-reduced-motion: no-preference) {
   .heritage-accordion details::details-content {
-    transition: block-size 0.48s cubic-bezier(0.19, 1, 0.22, 1),
-      content-visibility 0.48s cubic-bezier(0.19, 1, 0.22, 1),
-      display 0.48s cubic-bezier(0.19, 1, 0.22, 1);
+    transition: block-size 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+      content-visibility 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+      display 0.4s cubic-bezier(0.19, 1, 0.22, 1);
     transition-behavior: allow-discrete;
   }
 
   .heritage-accordion summary .accordion-chevron {
-    transition: transform 0.38s cubic-bezier(0.19, 1, 0.22, 1);
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
   }
 }
 
 .heritage-accordion details[open] > summary .accordion-chevron {
   transform: rotate(180deg);
-}
-
-/* Subtle floating animation for decorative gold sparkles */
-@keyframes gentle-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .animate-sparkle {
-    animation: gentle-pulse 6.5s ease-in-out infinite;
-  }
 }

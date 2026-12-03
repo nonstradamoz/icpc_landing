@@ -50,7 +50,7 @@ export function ScheduleSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedDay(day)}
-                      className={`px-3.5 py-1.5 text-xs font-heading font-semibold uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer border ${
+                      className={`px-3.5 py-1.5 text-xs font-heading font-semibold tracking-wide transition-colors duration-200 cursor-pointer border rounded-sm ${
                         isActive
                           ? "text-white bg-maroon border-maroon"
                           : "text-maroon bg-transparent hover:bg-cream border-gold/55"
@@ -80,7 +80,7 @@ export function ScheduleSection() {
                   <div className="sm:col-span-4">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className={`text-[11px] font-heading font-bold uppercase tracking-[0.14em] ${
+                        className={`text-xs font-heading font-bold tracking-wide ${
                           event.isFeatured ? "text-brick" : "text-maroon"
                         }`}
                       >
