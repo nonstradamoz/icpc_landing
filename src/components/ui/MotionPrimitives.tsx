@@ -10,7 +10,7 @@ interface RevealProps {
   delay?: number;
 }
 
-const EASE_HERITAGE = [0.19, 1, 0.22, 1] as const;
+const EASE_EDITORIAL = [0.19, 1, 0.22, 1] as const;
 
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -21,10 +21,10 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.9, delay, ease: EASE_HERITAGE }}
+      transition={{ duration: 0.85, delay, ease: EASE_EDITORIAL }}
       className={className}
     >
       {children}
@@ -36,17 +36,17 @@ const containerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.14,
+      staggerChildren: 0.1,
     },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.85, ease: EASE_HERITAGE },
+    transition: { duration: 0.75, ease: EASE_EDITORIAL },
   },
 };
 
@@ -90,12 +90,7 @@ export function StaggerItem({
   }
 
   return (
-    <motion.div
-      variants={itemVariants}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.35, ease: EASE_HERITAGE }}
-      className={className}
-    >
+    <motion.div variants={itemVariants} className={className}>
       {children}
     </motion.div>
   );
@@ -107,14 +102,16 @@ interface SectionHeadingProps {
   subtitle?: string;
   align?: "center" | "left";
   headingId?: string;
+  withDivider?: boolean;
 }
 
 export function SectionHeading({
   eyebrow,
   title,
   subtitle,
-  align = "center",
+  align = "left",
   headingId,
+  withDivider = false,
 }: SectionHeadingProps) {
   const isCentered = align === "center";
 
@@ -124,29 +121,21 @@ export function SectionHeading({
         isCentered ? "text-center max-w-xl mx-auto" : "text-left max-w-xl"
       }`}
     >
-      <p className="font-editorial italic text-lg md:text-xl text-burnt-orange tracking-wide mb-1.5">
+      <p className="font-editorial italic text-base md:text-lg text-burnt-orange tracking-wide mb-2">
         {eyebrow}
       </p>
       <h2
         id={headingId}
-        className="font-heading font-bold text-3xl md:text-4xl text-maroon tracking-tight uppercase"
+        className="font-heading font-bold text-2xl sm:text-3xl md:text-[34px] text-maroon tracking-tight leading-tight"
       >
         {title}
       </h2>
-      {isCentered ? (
-        <OrnamentalDivider className="mt-3.5 mb-3.5" />
-      ) : (
-        <div
-          className="mt-3.5 mb-3.5 flex items-center gap-2"
-          aria-hidden="true"
-        >
-          <span className="h-0.5 w-12 bg-gold" />
-          <span className="h-2 w-2 rotate-45 bg-maroon border border-gold" />
-          <span className="h-px w-24 bg-gold/50" />
-        </div>
+      {withDivider && isCentered && <OrnamentalDivider className="mt-4 mb-4" />}
+      {!withDivider && !isCentered && (
+        <div className="mt-4 mb-4 h-px w-16 bg-gold" aria-hidden="true" />
       )}
       {subtitle && (
-        <p className="text-brown-muted text-sm md:text-base leading-relaxed">
+        <p className="mt-3 text-brown-muted text-sm md:text-base leading-relaxed">
           {subtitle}
         </p>
       )}
