@@ -28,11 +28,6 @@ export function ScheduleSection() {
       ? SCHEDULE_EVENTS
       : SCHEDULE_EVENTS.filter((event) => event.dayLabel === selectedDay);
 
-  const countFor = (id: DayTab["id"]) =>
-    id === "All"
-      ? SCHEDULE_EVENTS.length
-      : SCHEDULE_EVENTS.filter((e) => e.dayLabel === id).length;
-
   return (
     <section
       id="schedule"
@@ -72,20 +67,9 @@ export function ScheduleSection() {
                       : "bg-transparent text-maroon hover:bg-cream"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 w-full">
-                    <span className="font-heading font-bold text-sm tracking-wide">
-                      {tab.label}
-                    </span>
-                    <span
-                      className={`text-xs font-heading font-semibold tabular-nums px-1.5 py-0.5 ${
-                        isActive
-                          ? "bg-white/15 text-gold-muted"
-                          : "bg-cream-dark text-brown-muted"
-                      }`}
-                    >
-                      {countFor(tab.id)}
-                    </span>
-                  </div>
+                  <span className="font-heading font-bold text-sm tracking-wide">
+                    {tab.label}
+                  </span>
                   <span
                     className={`mt-1 text-xs ${
                       isActive ? "text-cream/90" : "text-brown-muted"
