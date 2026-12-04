@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Calendar, MapPin, ArrowRight, UserCheck } from "lucide-react";
+import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { MandalaCorner } from "@/components/decorative/MandalaCorner";
 import { OrnamentalDivider } from "@/components/decorative/OrnamentalDivider";
@@ -17,10 +17,10 @@ export function HeroSection() {
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0 },
-          animate: { opacity: 1 },
-          transition: { duration: 0.75, delay, ease: HERO_EASE },
-        };
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        transition: { duration: 0.75, delay, ease: HERO_EASE },
+      };
 
   return (
     <section
@@ -106,24 +106,14 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Primary & Secondary CTAs (Sharp Corners) */}
+        {/* Primary CTA */}
         <motion.div
           {...fadeIn(0.24)}
-          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-sm sm:max-w-none mx-auto"
+          className="mt-8 flex items-center justify-center max-w-sm sm:max-w-none mx-auto"
         >
           <a
-            href={SITE_META.registrationUrl}
-            id="register"
-            className="inline-flex items-center justify-center gap-3 bg-maroon hover:bg-maroon-dark text-white font-heading font-semibold text-sm tracking-wide px-9 py-4 border border-gold/60 transition-colors duration-200 w-full sm:w-auto"
-          >
-            <UserCheck className="w-4 h-4 text-gold-muted" aria-hidden="true" />
-            <span className="h-3.5 w-px bg-gold/60" aria-hidden="true" />
-            <span>Team Registration</span>
-          </a>
-
-          <a
             href="#schedule"
-            className="inline-flex items-center justify-center gap-2 bg-white/80 hover:bg-white text-maroon font-heading font-semibold text-sm tracking-wide px-8 py-4 border border-maroon/40 hover:border-maroon transition-colors duration-200 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark text-white font-heading font-semibold text-sm tracking-wide px-8 py-3.5 border border-gold/60 transition-colors duration-200 w-full sm:w-auto"
           >
             <span>View Schedule</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
