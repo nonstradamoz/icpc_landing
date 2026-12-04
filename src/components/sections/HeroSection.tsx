@@ -101,7 +101,7 @@ export function HeroSection() {
 
         <motion.div {...fadeIn(0.14)}>
           {/* <OrnamentalDivider className="my-5" /> */}
-          <p className="mt-5 max-w-2xl mx-auto font-editorial italic text-xl sm:text-2xl md:text-3xl text-brown leading-relaxed px-2">
+          <p className="mt-5 max-w-xl mx-auto font-sans text-base sm:text-lg md:text-xl text-brown-muted leading-relaxed px-2">
             {SITE_META.tagline}
           </p>
         </motion.div>
