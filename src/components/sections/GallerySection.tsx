@@ -8,7 +8,7 @@ export function GallerySection() {
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="py-20 md:py-28 bg-cream paper-grain border-b border-gold/35"
+      className="py-20 md:py-28 bg-white border-b border-gold/40"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>

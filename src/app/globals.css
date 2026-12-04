@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --color-maroon: #762333;
-  --color-maroon-dark: #5b1a27;
+  --color-maroon: #6e1423;
+  --color-maroon-dark: #4e0b16;
   --color-brick: #b72b1d;
   --color-brick-dark: #972216;
   --color-burnt-orange: #c64b2e;
   --color-gold: #d6a75c;
   --color-gold-muted: #e6cba0;
-  --color-cream: #f9f5ed;
-  --color-cream-dark: #efe7d8;
+  --color-cream: #f5efe6;
+  --color-cream-dark: #eae0d0;
   --color-white: #ffffff;
   --color-brown: #493023;
   --color-brown-muted: #6c5040;

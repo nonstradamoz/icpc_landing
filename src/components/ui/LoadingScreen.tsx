@@ -77,10 +77,10 @@ export function LoadingScreen() {
               </div>
             </div>
 
-            <p className="font-heading font-extrabold text-2xl sm:text-3xl tracking-[0.14em] text-maroon">
+            <p className="font-editorial font-bold text-3xl sm:text-4xl tracking-wide text-maroon">
               ICPC
             </p>
-            <p className="mt-1 font-heading font-semibold text-[11px] sm:text-xs tracking-[0.22em] text-brown-muted uppercase">
+            <p className="mt-1 font-heading font-bold text-xs tracking-widest text-maroon uppercase">
               Asia West Amritapuri 2026
             </p>
 
