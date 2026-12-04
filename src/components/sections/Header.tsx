@@ -56,11 +56,11 @@ export function Header() {
           >
             <div className="relative h-8 w-24 sm:h-10 sm:w-32">
               <Image
-                src="/images/logos/amrita.jpg"
+                src="/images/logos/amrita.png"
                 alt="Amrita Vishwa Vidyapeetham"
                 fill
                 sizes="(max-width: 640px) 96px, 128px"
-                className="object-contain object-left mix-blend-multiply"
+                className="object-contain object-left"
                 priority
               />
             </div>

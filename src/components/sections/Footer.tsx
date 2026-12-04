@@ -26,7 +26,7 @@ export function Footer() {
             <div className="inline-flex items-center gap-4 bg-white px-4 py-2.5 border border-gold/50">
               <div className="relative h-9 w-32">
                 <Image
-                  src="/images/logos/amrita.jpg"
+                  src="/images/logos/amrita.png"
                   alt="Amrita Vishwa Vidyapeetham"
                   fill
                   sizes="128px"

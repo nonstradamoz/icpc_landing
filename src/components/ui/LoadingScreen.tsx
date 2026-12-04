@@ -56,11 +56,11 @@ export function LoadingScreen() {
             <div className="flex items-center justify-center gap-4 mb-6">
               <div className="relative h-8 w-28">
                 <Image
-                  src="/images/logos/amrita.jpg"
+                  src="/images/logos/amrita.png"
                   alt="Amrita Vishwa Vidyapeetham"
                   fill
                   sizes="112px"
-                  className="object-contain mix-blend-multiply"
+                  className="object-contain"
                   priority
                 />
               </div>

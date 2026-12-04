@@ -61,11 +61,11 @@ export function HeroSection() {
           <div className="flex items-center justify-center gap-5 sm:gap-7 px-3 py-1.5 max-w-full">
             <div className="relative h-10 w-32 sm:h-12 sm:w-44 md:h-14 md:w-48 shrink-0">
               <Image
-                src="/images/logos/amrita.jpg"
+                src="/images/logos/amrita.png"
                 alt="Amrita Vishwa Vidyapeetham"
                 fill
                 sizes="(max-width: 640px) 128px, 192px"
-                className="object-contain mix-blend-multiply"
+                className="object-contain"
                 priority
               />
             </div>
