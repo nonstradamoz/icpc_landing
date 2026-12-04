@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { NAV_ITEMS, SITE_META } from "@/data/eventData";
+import { NAV_ITEMS } from "@/data/eventData";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -97,16 +97,8 @@ export function Header() {
             </ul>
           </nav>
 
-          {/* Desktop CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={SITE_META.registrationUrl}
-              onClick={(e) => handleAnchorClick(e, SITE_META.registrationUrl)}
-              className="hidden sm:inline-flex items-center justify-center bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-xs tracking-wide px-5 py-2.5 border border-gold/40 transition-colors duration-200"
-            >
-              Register / Login
-            </a>
-
+          {/* Mobile Toggle */}
+          <div className="flex items-center lg:hidden shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -115,7 +107,7 @@ export function Header() {
               aria-label={
                 mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="lg:hidden inline-flex items-center justify-center p-2 text-maroon border border-gold/60 bg-white hover:bg-cream transition-colors"
+              className="inline-flex items-center justify-center p-2 text-maroon border border-gold/60 bg-white hover:bg-cream transition-colors"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -151,15 +143,6 @@ export function Header() {
                   </a>
                 </li>
               ))}
-              <li className="pt-3 border-t border-gold/30">
-                <a
-                  href={SITE_META.registrationUrl}
-                  onClick={(e) => handleAnchorClick(e, SITE_META.registrationUrl)}
-                  className="flex items-center justify-center w-full bg-brick hover:bg-brick-dark text-white font-heading font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
-                >
-                  Register / Login
-                </a>
-              </li>
             </ul>
           </motion.nav>
         )}
