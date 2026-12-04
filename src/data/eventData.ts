@@ -51,7 +51,7 @@ export const SITE_META = {
   eventSubtitle: "ASIA WEST AMRITAPURI REGIONALS 2026",
   hostInstitution: "Amrita Vishwa Vidyapeetham",
   campuses: "Amritapuri | Bengaluru | Coimbatore | Mysuru",
-  tagline: "Algorithmic mastery meets Indian academic heritage at Amritapuri.",
+  tagline: "Where top collegiate problem solvers across Asia West compete for the ICPC World Finals.",
   datePlaceholder: "December 31, 2026 – January 2, 2027",
   venuePlaceholder: "Amrita Vishwa Vidyapeetham, Amritapuri",
   registrationUrl: "#register",
