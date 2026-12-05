@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Clock, MapPin } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { SCHEDULE_EVENTS } from "@/data/eventData";
+import { getScheduleLocation, SCHEDULE_EVENTS } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 import { useCampus } from "@/context/CampusContext";
 
@@ -36,6 +36,10 @@ export function ScheduleSection() {
     ? SCHEDULE_EVENTS
     : SCHEDULE_EVENTS.filter((event) => !event.amritapuriOnly);
 
+  const hasCampusLocations = campusEvents.some((event) =>
+    Boolean(getScheduleLocation(event, selectedCampus))
+  );
+
   const filteredEvents =
     activeDay === "All"
       ? campusEvents
@@ -54,7 +58,9 @@ export function ScheduleSection() {
             title="Event Schedule"
             subtitle={
               campusConfig && !hasDec31Events
-                ? `Select a day below to view timings and sessions for ${campusConfig.name} Campus (Jan 1 – Jan 2).`
+                ? hasCampusLocations
+                  ? `Select a day below to view timings and sessions for ${campusConfig.name} Campus (Jan 1 – Jan 2).`
+                  : `Select a day below to view timings and sessions for ${campusConfig.name} Campus (Jan 1 – Jan 2). Campus-specific hall locations will be announced soon.`
                 : "Select a day below to view timings, sessions, and campus venues."
             }
             align="left"
@@ -115,7 +121,10 @@ export function ScheduleSection() {
               transition={{ duration: 0.25, ease: [0.19, 1, 0.22, 1] }}
               className="divide-y divide-gold/40 border-b border-gold/55"
             >
-              {filteredEvents.map((event) => (
+              {filteredEvents.map((event) => {
+                const location = getScheduleLocation(event, selectedCampus);
+
+                return (
                 <article
                   key={event.id}
                   className={`py-4 sm:py-5 px-3 sm:px-5 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-start transition-colors duration-150 ${
@@ -160,20 +169,29 @@ export function ScheduleSection() {
 
                   {/* Column 3: Highlighted Location */}
                   <div className="md:col-span-3 flex md:justify-end items-start pt-0.5">
-                    {event.location && event.location !== "—" ? (
+                    {location === "—" ? (
+                      <span className="text-xs text-brown-muted">—</span>
+                    ) : location ? (
                       <span className="inline-flex items-center gap-1.5 bg-cream border border-gold/75 px-3 py-1 text-xs font-heading font-semibold text-maroon">
                         <MapPin
                           className="w-3.5 h-3.5 text-brick shrink-0"
                           aria-hidden="true"
                         />
-                        <span>{event.location}</span>
+                        <span>{location}</span>
                       </span>
                     ) : (
-                      <span className="text-xs text-brown-muted">—</span>
+                      <span className="inline-flex items-center gap-1.5 bg-cream/60 border border-gold/45 px-3 py-1 text-xs font-heading font-medium text-brown-muted">
+                        <MapPin
+                          className="w-3.5 h-3.5 text-gold shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Location TBA</span>
+                      </span>
                     )}
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </motion.div>
           </AnimatePresence>
         </div>

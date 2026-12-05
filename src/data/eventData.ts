@@ -36,7 +36,7 @@ export interface ScheduleEvent {
   datePlaceholder: string;
   timePlaceholder: string;
   title: string;
-  location?: string;
+  locations: Partial<Record<CampusId, string>>;
   description: string;
   isFeatured?: boolean;
   amritapuriOnly?: boolean;
@@ -90,7 +90,7 @@ export const ABOUT_CONTENT = {
   keyFacts: [
     { label: "Format", value: "3 Contestants · 1 Workstation" },
     { label: "Duration", value: "5-Hour Regional Contest" },
-    { label: "Scale", value: "150+ Qualified Teams (Sample)" },
+    { label: "Scale", value: "150+ Qualified Teams" },
     { label: "Host", value: "Amrita Vishwa Vidyapeetham" },
   ],
 };
@@ -140,7 +140,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "09:30 - 10:00",
     title: "Opening & Icebreaker Games",
-    location: "Workshop Area",
+    locations: { amritapuri: "Workshop Area" },
     description: "Welcome session and team icebreaker activities.",
     amritapuriOnly: true,
   },
@@ -150,7 +150,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "10:00 - 12:30",
     title: "8 Activities",
-    location: "Activity Stations",
+    locations: { amritapuri: "Activity Stations" },
     description: "2.5 hours, about 19 minutes each including rotation.",
     amritapuriOnly: true,
   },
@@ -160,7 +160,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "12:30 - 13:00",
     title: "Closing Game & Debriefing",
-    location: "Workshop Area",
+    locations: { amritapuri: "Workshop Area" },
     description: "Wrap-up game and session debriefing.",
     amritapuriOnly: true,
   },
@@ -170,7 +170,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "19:30",
     title: "Party Booth Opens",
-    location: "Annapurneswari Hall",
+    locations: { amritapuri: "Annapurneswari Hall" },
     description: "Evening celebration booth opens.",
     amritapuriOnly: true,
   },
@@ -180,7 +180,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "20:00 - 21:30",
     title: "Dinner",
-    location: "Annapurneswari Hall",
+    locations: { amritapuri: "Annapurneswari Hall" },
     description: "Evening dinner service.",
     amritapuriOnly: true,
   },
@@ -190,7 +190,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "20:30 - 23:30",
     title: "DJ Party",
-    location: "Annapurneswari Hall",
+    locations: { amritapuri: "Annapurneswari Hall" },
     description: "Music and New Year Eve celebration.",
     isFeatured: true,
     amritapuriOnly: true,
@@ -201,7 +201,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "23:00 - 23:45",
     title: "Fireworks Preparation",
-    location: "Ground",
+    locations: { amritapuri: "Ground" },
     description: "Staging and safety setup ahead of midnight.",
     amritapuriOnly: true,
   },
@@ -211,19 +211,9 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "31-12-2026",
     timePlaceholder: "23:45 - 00:00",
     title: "Firecracker Display",
-    location: "Ground",
+    locations: { amritapuri: "Ground" },
     description: "Midnight countdown and firecracker display.",
     isFeatured: true,
-    amritapuriOnly: true,
-  },
-  {
-    id: "day1-windup",
-    dayLabel: "Day 1",
-    datePlaceholder: "01-01-2027",
-    timePlaceholder: "00:20",
-    title: "Event Wind-up",
-    location: "—",
-    description: "Conclusion of the New Year Eve program.",
     amritapuriOnly: true,
   },
   {
@@ -232,7 +222,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "08:00 - 11:30",
     title: "Team Arrival & Campus Entry",
-    location: "Main Campus Entry",
+    locations: { amritapuri: "Main Campus Entry" },
     description: "Official arrival and campus entry for regional teams.",
   },
   {
@@ -241,7 +231,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "09:00 - 13:00",
     title: "Help Desk",
-    location: "Front lobby",
+    locations: { amritapuri: "Front lobby" },
     description: "Participant assistance and registration support.",
   },
   {
@@ -250,7 +240,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "09:00 - 13:00",
     title: "TRDS Counter",
-    location: "Stairway opposite to Kripa Hall",
+    locations: { amritapuri: "Stairway opposite to Kripa Hall" },
     description: "Team Reference Document submission and verification.",
   },
   {
@@ -259,7 +249,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "—",
     title: "Lounge Area",
-    location: "Front Area near lift",
+    locations: { amritapuri: "Front Area near lift" },
     description: "Designated waiting and team lounge area.",
   },
   {
@@ -268,7 +258,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "09:00 - 13:00",
     title: "Goodie Distribution",
-    location: "Amriteshwari Hall",
+    locations: { amritapuri: "Amriteshwari Hall" },
     description: "Distribution of participant kits and official regional merchandise.",
   },
   {
@@ -277,7 +267,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "09:30 - 13:30",
     title: "Photo Booth & Media Coverage",
-    location: "Registration Lobby",
+    locations: { amritapuri: "Registration Lobby" },
     description: "Official team portraits and media coverage.",
   },
   {
@@ -286,7 +276,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "14:00 - 15:00",
     title: "Lunch Break",
-    location: "Designated Dining Area",
+    locations: { amritapuri: "Designated Dining Area" },
     description: "Afternoon lunch break for contestants and coaches.",
   },
   {
@@ -295,7 +285,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "15:30 - 17:00",
     title: "Opening Ceremony",
-    location: "Acharya Hall",
+    locations: { amritapuri: "Acharya Hall" },
     description: "Official inaugural ceremony and regional address.",
     isFeatured: true,
   },
@@ -305,7 +295,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "17:00 - 18:00",
     title: "Practice Contest / System Familiarisation",
-    location: "Contest Labs",
+    locations: { amritapuri: "Contest Labs" },
     description: "Workstation, compiler, and judge system familiarisation.",
     isFeatured: true,
   },
@@ -315,7 +305,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "18:00 - 19:00",
     title: "Free Time & Refreshments",
-    location: "Campus",
+    locations: { amritapuri: "Campus" },
     description: "Evening break and refreshments across campus.",
   },
   {
@@ -324,7 +314,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "19:00 - 21:00",
     title: "Banquet Dinner & Cultural Interaction",
-    location: "Banquet Hall",
+    locations: { amritapuri: "Banquet Hall" },
     description: "Official banquet dinner and cultural exchange.",
     isFeatured: true,
   },
@@ -334,7 +324,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "08:00 - 08:30",
     title: "Breakfast",
-    location: "Dining Area",
+    locations: { amritapuri: "Dining Area" },
     description: "Morning breakfast prior to contest reporting.",
   },
   {
@@ -343,7 +333,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "08:30 - 09:15",
     title: "Participant Reporting & Seating",
-    location: "Contest Labs",
+    locations: { amritapuri: "Contest Labs" },
     description: "Team reporting and workstation seating.",
   },
   {
@@ -352,7 +342,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "09:15 - 09:30",
     title: "Final Contest Instructions",
-    location: "Contest Labs",
+    locations: { amritapuri: "Contest Labs" },
     description: "Pre-contest briefing and rules confirmation.",
   },
   {
@@ -361,7 +351,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "09:30 - 14:30",
     title: "Main ICPC Contest (5 Hours)",
-    location: "Contest Labs",
+    locations: { amritapuri: "Contest Labs" },
     description: "Five-hour official ICPC Asia West Amritapuri Regional Contest.",
     isFeatured: true,
   },
@@ -371,7 +361,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "14:30 - 15:30",
     title: "Lunch Break",
-    location: "Dining Area",
+    locations: { amritapuri: "Dining Area" },
     description: "Post-contest lunch break.",
   },
   {
@@ -380,7 +370,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "15:30 - 16:00",
     title: "Auditorium Preparation & Participant Assembly",
-    location: "Main Auditorium",
+    locations: { amritapuri: "Main Auditorium" },
     description: "Assembly of teams, coaches, and guests for the closing session.",
   },
   {
@@ -389,7 +379,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "16:00 - 17:30",
     title: "Closing Ceremony & Awards",
-    location: "Main Auditorium",
+    locations: { amritapuri: "Main Auditorium" },
     description: "Final standings reveal, medal presentation, and awards.",
     isFeatured: true,
   },
@@ -399,10 +389,18 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "17:30 - 18:00",
     title: "Media Interaction & Photography",
-    location: "Stage / Lobby",
+    locations: { amritapuri: "Stage / Lobby" },
     description: "Winner portraits and post-ceremony media interaction.",
   },
 ];
+
+export function getScheduleLocation(
+  event: ScheduleEvent,
+  campusId: CampusId | null
+): string | null {
+  const activeCampus = campusId ?? "amritapuri";
+  return event.locations[activeCampus] ?? null;
+}
 
 export const VENUE_CONTENT = {
   eyebrow: "Host Campus",
