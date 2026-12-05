@@ -1,3 +1,22 @@
+export type CampusId = "amritapuri" | "bengaluru" | "mysuru" | "coimbatore";
+
+export interface CampusConfig {
+  id: CampusId;
+  name: string;
+  region: string;
+  heroVenue: string;
+  dateRange: string;
+  aboutParagraph: string;
+  venue: {
+    venueName: string;
+    institutionDetails: string;
+    addressLines: string[];
+    travelNotes: { mode: string; detail: string }[];
+    mapSummary: string;
+    mapUrl: string;
+  };
+}
+
 export interface NavItem {
   label: string;
   href: string;
@@ -20,6 +39,7 @@ export interface ScheduleEvent {
   location?: string;
   description: string;
   isFeatured?: boolean;
+  amritapuriOnly?: boolean;
 }
 
 export interface SponsorItem {
@@ -29,15 +49,7 @@ export interface SponsorItem {
   logoSrc: string;
   websiteUrl: string;
   darkSurface?: boolean;
-}
-
-export interface GalleryItem {
-  id: string;
-  title: string;
-  category: string;
-  caption: string;
-  imageSrc: string;
-  aspect: "landscape" | "portrait" | "square";
+  logoSize?: "default" | "large";
 }
 
 export interface FaqItem {
@@ -56,8 +68,7 @@ export const SITE_META = {
   venuePlaceholder: "Amrita Vishwa Vidyapeetham, Amritapuri",
   registrationUrl: "#register",
   loginUrl: "#login",
-  contactEmailPlaceholder: "icpc-amritapuri@amrita.edu",
-  contactPhonePlaceholder: "+91 476 280 1280",
+  contactEmailPlaceholder: "icpc@am.amrita.edu",
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -131,6 +142,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     title: "Opening & Icebreaker Games",
     location: "Workshop Area",
     description: "Welcome session and team icebreaker activities.",
+    amritapuriOnly: true,
   },
   {
     id: "dec31-activities",
@@ -140,6 +152,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     title: "8 Activities",
     location: "Activity Stations",
     description: "2.5 hours, about 19 minutes each including rotation.",
+    amritapuriOnly: true,
   },
   {
     id: "dec31-closing-game",
@@ -149,6 +162,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     title: "Closing Game & Debriefing",
     location: "Workshop Area",
     description: "Wrap-up game and session debriefing.",
+    amritapuriOnly: true,
   },
   {
     id: "dec31-party-booth",
@@ -158,6 +172,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     title: "Party Booth Opens",
     location: "Annapurneswari Hall",
     description: "Evening celebration booth opens.",
+    amritapuriOnly: true,
   },
   {
     id: "dec31-dinner",
@@ -167,6 +182,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     title: "Dinner",
     location: "Annapurneswari Hall",
     description: "Evening dinner service.",
+    amritapuriOnly: true,
   },
   {
     id: "dec31-dj-party",
@@ -177,6 +193,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     location: "Annapurneswari Hall",
     description: "Music and New Year Eve celebration.",
     isFeatured: true,
+    amritapuriOnly: true,
   },
   {
     id: "dec31-fireworks-prep",
@@ -186,6 +203,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     title: "Fireworks Preparation",
     location: "Ground",
     description: "Staging and safety setup ahead of midnight.",
+    amritapuriOnly: true,
   },
   {
     id: "dec31-firecracker",
@@ -196,6 +214,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     location: "Ground",
     description: "Midnight countdown and firecracker display.",
     isFeatured: true,
+    amritapuriOnly: true,
   },
   {
     id: "day1-windup",
@@ -205,6 +224,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     title: "Event Wind-up",
     location: "—",
     description: "Conclusion of the New Year Eve program.",
+    amritapuriOnly: true,
   },
   {
     id: "day1-arrival",
@@ -411,49 +431,172 @@ export const VENUE_CONTENT = {
   ],
 };
 
+export const CAMPUS_OPTIONS: CampusConfig[] = [
+  {
+    id: "amritapuri",
+    name: "Amritapuri",
+    region: "Kollam, Kerala",
+    heroVenue: "Amrita Vishwa Vidyapeetham, Amritapuri",
+    dateRange: "December 31, 2026 – January 2, 2027",
+    aboutParagraph:
+      "Hosted at Amrita Vishwa Vidyapeetham’s coastal Amritapuri campus, the 2026 Regionals bring together qualified teams to compete for a berth at the ICPC World Finals.",
+    venue: {
+      venueName: "Amrita Vishwa Vidyapeetham, Amritapuri",
+      institutionDetails:
+        "Set along Kerala’s tranquil backwaters, the Amritapuri campus features modern computing labs, auditoriums, and residential facilities.",
+      addressLines: [
+        "Amriteswari Hall & School of Computing",
+        "Clappana P.O., Vallikavu, Kollam",
+        "Kerala — 690525, India",
+      ],
+      travelNotes: [
+        {
+          mode: "Rail",
+          detail: "Kayamkulam Jn (12 km) & Karunagappally (10 km).",
+        },
+        {
+          mode: "Air",
+          detail: "Thiruvananthapuram (TRV) & Cochin (COK) airports.",
+        },
+        {
+          mode: "Stay",
+          detail: "On-campus hostel & guest lodging for confirmed teams.",
+        },
+      ],
+      mapSummary: "Amrita Vishwa Vidyapeetham, Amritapuri, Kollam, Kerala.",
+      mapUrl: "https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Amritapuri",
+    },
+  },
+  {
+    id: "bengaluru",
+    name: "Bengaluru",
+    region: "Bengaluru, Karnataka",
+    heroVenue: "Amrita Vishwa Vidyapeetham, Bengaluru",
+    dateRange: "January 1 – January 2, 2027",
+    aboutParagraph:
+      "Hosted at Amrita Vishwa Vidyapeetham’s Bengaluru campus in India’s technology hub, the 2026 Regionals bring together qualified teams to compete for a berth at the ICPC World Finals.",
+    venue: {
+      venueName: "Amrita Vishwa Vidyapeetham, Bengaluru",
+      institutionDetails:
+        "Located in Kasavanahalli off Sarjapur Road, the Bengaluru campus offers high-capacity computing laboratories, seminar halls, and team hospitality facilities.",
+      addressLines: [
+        "Amrita School of Computing",
+        "Kasavanahalli, Carmelaram P.O., Bengaluru",
+        "Karnataka — 560035, India",
+      ],
+      travelNotes: [
+        {
+          mode: "Rail",
+          detail: "KSR Bengaluru City (21 km) & Carmelaram Station (4 km).",
+        },
+        {
+          mode: "Air",
+          detail: "Kempegowda International Airport (BLR) — ~48 km.",
+        },
+        {
+          mode: "Stay",
+          detail: "On-campus guest quarters & nearby partner accommodations.",
+        },
+      ],
+      mapSummary: "Amrita Vishwa Vidyapeetham, Kasavanahalli, Bengaluru, Karnataka.",
+      mapUrl: "https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Bengaluru",
+    },
+  },
+  {
+    id: "mysuru",
+    name: "Mysuru",
+    region: "Mysuru, Karnataka",
+    heroVenue: "Amrita Vishwa Vidyapeetham, Mysuru",
+    dateRange: "January 1 – January 2, 2027",
+    aboutParagraph:
+      "Hosted at Amrita Vishwa Vidyapeetham’s Mysuru campus in the cultural capital of Karnataka, the 2026 Regionals bring together qualified teams to compete for a berth at the ICPC World Finals.",
+    venue: {
+      venueName: "Amrita Vishwa Vidyapeetham, Mysuru",
+      institutionDetails:
+        "Situated in Bogadi II Stage, the Mysuru campus provides dedicated algorithmic contest labs, auditorium spaces, and calm residential surroundings.",
+      addressLines: [
+        "Amrita School of Computing",
+        "#114, 7th Cross, Bogadi II Stage, Mysuru",
+        "Karnataka — 570026, India",
+      ],
+      travelNotes: [
+        {
+          mode: "Rail",
+          detail: "Mysuru Junction Railway Station (8 km).",
+        },
+        {
+          mode: "Air",
+          detail: "Mysuru Airport (MYQ, 18 km) & Bengaluru Airport (BLR).",
+        },
+        {
+          mode: "Stay",
+          detail: "On-campus hostel blocks & city lodging for visiting teams.",
+        },
+      ],
+      mapSummary: "Amrita Vishwa Vidyapeetham, Bogadi, Mysuru, Karnataka.",
+      mapUrl: "https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Mysuru",
+    },
+  },
+  {
+    id: "coimbatore",
+    name: "Coimbatore",
+    region: "Coimbatore, Tamil Nadu",
+    heroVenue: "Amrita Vishwa Vidyapeetham, Coimbatore",
+    dateRange: "January 1 – January 2, 2027",
+    aboutParagraph:
+      "Hosted at Amrita Vishwa Vidyapeetham’s scenic Ettimadai headquarters in Coimbatore, the 2026 Regionals bring together qualified teams to compete for a berth at the ICPC World Finals.",
+    venue: {
+      venueName: "Amrita Vishwa Vidyapeetham, Coimbatore",
+      institutionDetails:
+        "Nestled at the foothills of the Western Ghats in Ettimadai, the flagship Coimbatore campus features expansive computing centers, auditoriums, and residential hostels.",
+      addressLines: [
+        "Amrita School of Computing",
+        "Amritanagar, Ettimadai, Coimbatore",
+        "Tamil Nadu — 641112, India",
+      ],
+      travelNotes: [
+        {
+          mode: "Rail",
+          detail: "Ettimadai Station (2 km) & Coimbatore Jn (20 km).",
+        },
+        {
+          mode: "Air",
+          detail: "Coimbatore International Airport (CJB) — ~32 km.",
+        },
+        {
+          mode: "Stay",
+          detail: "On-campus residential hostels & guest house for teams.",
+        },
+      ],
+      mapSummary: "Amrita Vishwa Vidyapeetham, Ettimadai, Coimbatore, Tamil Nadu.",
+      mapUrl: "https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Coimbatore",
+    },
+  },
+];
+
+export function getCampusConfig(campusId: CampusId | null): CampusConfig | null {
+  if (!campusId) return null;
+  return CAMPUS_OPTIONS.find((campus) => campus.id === campusId) ?? null;
+}
+
 export const SPONSORS: SponsorItem[] = [
   {
     id: "jane-street",
     name: "Jane Street",
-    tier: "Global Sponsor",
+    tier: "ICPC TITANIUM MULTI-REGIONAL SPONSOR",
     logoSrc: "/images/logos/jane-street.png",
     websiteUrl: "https://www.janestreet.com/",
     darkSurface: false,
+    logoSize: "large",
   },
   {
     id: "jetbrains",
     name: "JetBrains",
-    tier: "Global Sponsor",
+    tier: "ICPC GLOBAL SPONSOR PROGRAMMING TOOLS",
     logoSrc: "/images/logos/jetbrains.png",
-    websiteUrl: "https://www.jetbrains.com/",
+    websiteUrl:
+      "https://www.jetbrains.com/icpc/?utm_campaign=sponsor&utm_medium=email&utm_source=icpc",
     darkSurface: true,
-  },
-];
-
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: "contest-floor",
-    title: "Regional Contest Floor",
-    category: "Competition",
-    caption: "Teams competing across the Amritapuri computing labs with solved-problem balloons.",
-    imageSrc: "/images/gallery/contest-floor.webp",
-    aspect: "landscape",
-  },
-  {
-    id: "team-collaboration",
-    title: "Algorithmic Collaboration",
-    category: "Participants",
-    caption: "Contestants reviewing printed problem statements and debugging together.",
-    imageSrc: "/images/gallery/team-collaboration.webp",
-    aspect: "landscape",
-  },
-  {
-    id: "award-ceremony",
-    title: "Valedictory & Awards",
-    category: "Awards",
-    caption: "Honoring regional champions on stage at the ICPC Asia Amritapuri Regional Contest.",
-    imageSrc: "/images/gallery/award-ceremony.webp",
-    aspect: "landscape",
   },
 ];
 

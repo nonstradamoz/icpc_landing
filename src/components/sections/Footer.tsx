@@ -1,10 +1,11 @@
 import React from "react";
 import Image from "next/image";
-import { Mail, Phone, Globe } from "lucide-react";
+import { Mail, Globe } from "lucide-react";
 import { NAV_ITEMS, SITE_META } from "@/data/eventData";
 import { MandalaCorner } from "@/components/decorative/MandalaCorner";
 
 export function Footer() {
+
   return (
     <footer
       id="contact"
@@ -53,7 +54,7 @@ export function Footer() {
                 ICPC Asia West Amritapuri Regionals 2026
               </h2>
               <p className="mt-2 text-sm text-cream/80 leading-relaxed max-w-md">
-                Hosted by {SITE_META.hostInstitution}, Amritapuri Campus, in association with the ICPC Foundation.
+                Hosted by {SITE_META.hostInstitution}, in association with the ICPC Foundation.
               </p>
             </div>
           </div>
@@ -95,11 +96,12 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-cream/85">
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-gold mt-0.5 shrink-0" aria-hidden="true" />
-                <span>{SITE_META.contactEmailPlaceholder}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-gold mt-0.5 shrink-0" aria-hidden="true" />
-                <span>{SITE_META.contactPhonePlaceholder}</span>
+                <a
+                  href={`mailto:${SITE_META.contactEmailPlaceholder}`}
+                  className="text-cream hover:text-gold underline underline-offset-4 transition-colors"
+                >
+                  {SITE_META.contactEmailPlaceholder}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Globe className="w-4 h-4 text-gold mt-0.5 shrink-0" aria-hidden="true" />

@@ -5,11 +5,13 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { NAV_ITEMS } from "@/data/eventData";
+import { useCampus } from "@/context/CampusContext";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { isScrollLocked, requestCampusSelection } = useCampus();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -23,6 +25,11 @@ export function Header() {
     href: string
   ) => {
     setMobileMenuOpen(false);
+    if (isScrollLocked && href !== "#home") {
+      e.preventDefault();
+      requestCampusSelection();
+      return;
+    }
     if (href.startsWith("#")) {
       const target = document.querySelector(href);
       if (target) {

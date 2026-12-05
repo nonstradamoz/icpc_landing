@@ -1,10 +1,23 @@
+"use client";
+
 import React from "react";
 import { MapPin, ExternalLink } from "lucide-react";
 import { VENUE_CONTENT } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 import { MandalaCorner } from "@/components/decorative/MandalaCorner";
+import { useCampus } from "@/context/CampusContext";
 
 export function VenueSection() {
+  const { campusConfig } = useCampus();
+
+  const activeVenue = campusConfig
+    ? campusConfig.venue
+    : {
+        ...VENUE_CONTENT,
+        mapSummary: "Amrita Vishwa Vidyapeetham, Amritapuri, Kollam, Kerala.",
+        mapUrl: "https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Amritapuri",
+      };
+
   return (
     <section
       id="venue"
@@ -30,15 +43,15 @@ export function VenueSection() {
             />
 
             <h3 className="font-heading font-bold text-lg sm:text-xl text-white mb-3">
-              {VENUE_CONTENT.venueName}
+              {activeVenue.venueName}
             </h3>
 
             <p className="text-cream/85 text-sm md:text-base leading-relaxed mb-6">
-              {VENUE_CONTENT.institutionDetails}
+              {activeVenue.institutionDetails}
             </p>
 
             <address className="not-italic border-l-2 border-gold pl-4 py-1 text-sm text-cream/90 space-y-0.5 mb-8">
-              {VENUE_CONTENT.addressLines.map((line, i) => (
+              {activeVenue.addressLines.map((line, i) => (
                 <p key={i} className={i === 0 ? "font-semibold text-white" : ""}>
                   {line}
                 </p>
@@ -50,7 +63,7 @@ export function VenueSection() {
                 Travel &amp; Accommodation
               </h4>
               <dl className="divide-y divide-gold/25">
-                {VENUE_CONTENT.travelNotes.map((note) => (
+                {activeVenue.travelNotes.map((note) => (
                   <div
                     key={note.mode}
                     className="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6"
@@ -80,10 +93,10 @@ export function VenueSection() {
                   Campus Location Map
                 </p>
                 <p className="text-sm text-brown-muted max-w-xs mb-6 leading-relaxed">
-                  Amrita Vishwa Vidyapeetham, Amritapuri, Kollam, Kerala.
+                  {activeVenue.mapSummary}
                 </p>
                 <a
-                  href="https://maps.google.com/?q=Amrita+Vishwa+Vidyapeetham+Amritapuri"
+                  href={activeVenue.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-dark text-white font-heading font-semibold text-xs tracking-wide px-6 py-3 border border-gold/50 transition-colors duration-200"

@@ -1,8 +1,23 @@
+"use client";
+
 import React from "react";
 import { ABOUT_CONTENT } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
+import { useCampus } from "@/context/CampusContext";
 
 export function AboutSection() {
+  const { campusConfig } = useCampus();
+
+  const paragraphs = campusConfig
+    ? [campusConfig.aboutParagraph]
+    : ABOUT_CONTENT.paragraphs;
+
+  const keyFacts = ABOUT_CONTENT.keyFacts.map((fact) =>
+    fact.label === "Host" && campusConfig
+      ? { ...fact, value: campusConfig.heroVenue }
+      : fact
+  );
+
   return (
     <section
       id="about"
@@ -22,7 +37,7 @@ export function AboutSection() {
             <p className="font-editorial text-2xl leading-snug text-maroon font-medium mb-5 max-w-2xl">
               {ABOUT_CONTENT.lead}
             </p>
-            {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
+            {paragraphs.map((paragraph, index) => (
               <p
                 key={index}
                 className="text-brown-muted text-base leading-relaxed max-w-2xl"
@@ -39,7 +54,7 @@ export function AboutSection() {
                 Regional Overview
               </h3>
               <dl className="divide-y divide-gold/40 border-b border-gold/40">
-                {ABOUT_CONTENT.keyFacts.map((fact) => (
+                {keyFacts.map((fact) => (
                   <div
                     key={fact.label}
                     className="py-4 flex items-baseline justify-between gap-6"

@@ -5,6 +5,7 @@ import { Clock, MapPin } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SCHEDULE_EVENTS } from "@/data/eventData";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
+import { useCampus } from "@/context/CampusContext";
 
 interface DayTab {
   id: "Dec 31" | "Day 1" | "Day 2" | "All";
@@ -22,11 +23,23 @@ const DAY_TABS: DayTab[] = [
 export function ScheduleSection() {
   const [selectedDay, setSelectedDay] = useState<DayTab["id"]>("Dec 31");
   const prefersReducedMotion = useReducedMotion();
+  const { selectedCampus, campusConfig } = useCampus();
+
+  const hasDec31Events = !selectedCampus || selectedCampus === "amritapuri";
+  const visibleTabs = hasDec31Events
+    ? DAY_TABS
+    : DAY_TABS.filter((tab) => tab.id !== "Dec 31");
+  const activeDay: DayTab["id"] =
+    !hasDec31Events && selectedDay === "Dec 31" ? "Day 1" : selectedDay;
+
+  const campusEvents = hasDec31Events
+    ? SCHEDULE_EVENTS
+    : SCHEDULE_EVENTS.filter((event) => !event.amritapuriOnly);
 
   const filteredEvents =
-    selectedDay === "All"
-      ? SCHEDULE_EVENTS
-      : SCHEDULE_EVENTS.filter((event) => event.dayLabel === selectedDay);
+    activeDay === "All"
+      ? campusEvents
+      : campusEvents.filter((event) => event.dayLabel === activeDay);
 
   return (
     <section
@@ -39,7 +52,11 @@ export function ScheduleSection() {
           <SectionHeading
             eyebrow="Event Itinerary"
             title="Event Schedule"
-            subtitle="Select a day below to view timings, sessions, and campus venues."
+            subtitle={
+              campusConfig && !hasDec31Events
+                ? `Select a day below to view timings and sessions for ${campusConfig.name} Campus (Jan 1 – Jan 2).`
+                : "Select a day below to view timings, sessions, and campus venues."
+            }
             align="left"
             headingId="schedule-heading"
           />
@@ -50,10 +67,14 @@ export function ScheduleSection() {
           <div
             role="tablist"
             aria-label="Schedule days"
-            className="grid grid-cols-2 lg:grid-cols-4 border border-gold/60 divide-y sm:divide-y-0 sm:divide-x divide-gold/45 mb-8 bg-cream/40"
+            className={`grid border border-gold/60 divide-y sm:divide-y-0 sm:divide-x divide-gold/45 mb-8 bg-cream/40 ${
+              visibleTabs.length === 4
+                ? "grid-cols-2 lg:grid-cols-4"
+                : "grid-cols-1 sm:grid-cols-3"
+            }`}
           >
-            {DAY_TABS.map((tab) => {
-              const isActive = selectedDay === tab.id;
+            {visibleTabs.map((tab) => {
+              const isActive = activeDay === tab.id;
               return (
                 <button
                   key={tab.id}
@@ -87,7 +108,7 @@ export function ScheduleSection() {
         <div className="border-t-2 border-maroon">
           <AnimatePresence mode="wait">
             <motion.div
-              key={selectedDay}
+              key={`${selectedCampus ?? "default"}-${activeDay}`}
               initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0 }}
@@ -113,7 +134,7 @@ export function ScheduleSection() {
                       <span>{event.timePlaceholder}</span>
                     </span>
 
-                    {selectedDay === "All" && (
+                    {activeDay === "All" && (
                       <span className="text-xs font-medium text-brown-muted">
                         {event.dayLabel} · {event.datePlaceholder}
                       </span>
